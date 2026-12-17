@@ -62,11 +62,28 @@ try {
   await wait('apiDialog[open]');
   await wait('build:enabled');
   await shot('welcome');
+  await click('keyCancel');
+  await page.click('.guideSteps button:last-child');
+  await page.click('.guidePrompt:visible');
+  await wait('pdfChip');
+  const draft = await page.inputValue('#aiInput');
+  assert.match(draft, /OLED/);
+  await click('aiSend');
+  await wait('apiDialog[open]');
+  assert.equal(requests.length, 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.inputValue('#aiInput'), draft);
+  assert.equal(await page.locator('#pdfList button').count(), 2);
+  await click('aiSend');
+  await wait('apiDialog[open]');
   await page.fill('#apiKey', 'wrong');
   await click('keySubmit');
   await wait('keyError');
   await page.fill('#apiKey', key);
   await click('keySubmit');
+  assert.equal(await page.inputValue('#aiInput'), draft);
+  assert.equal(await page.locator('#pdfList button').count(), 2);
+  assert.equal(requests.length, 0);
   const stored = () =>
     page.evaluate(
       (k) => [sessionStorage, localStorage].map((s) => Object.values(s).includes(k)),
@@ -187,10 +204,14 @@ try {
   await wait('assistant');
   await click('keySettings');
   await click('keyForget');
-  await other.waitForSelector('#aiInput', { state: 'hidden' });
-  await wait('apiDialog[open]');
-  await other.waitForSelector('#apiDialog[open]');
-  assert(!(await page.isVisible('#keyCancel')));
+  for (const tab of [page, other]) {
+    await tab.waitForSelector('#aiStatus:text-is("Add a key to chat")');
+    assert(await tab.isHidden('#apiDialog'));
+    await tab.fill('#aiInput', 'Is this connected?');
+    await tab.click('#aiSend');
+    await tab.waitForSelector('#apiDialog[open]');
+    await tab.click('#keyCancel');
+  }
   await other.close();
   assert.deepEqual(await stored(), [false, false]);
   assert.equal(requests.length, 6);

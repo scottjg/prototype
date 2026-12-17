@@ -42,7 +42,7 @@ Start with the [static preview](development.md#static-preview). Check the browse
 
 ### Claude in the static demo
 
-Enter your own [Anthropic API key](https://platform.claude.com/settings/keys) on first launch. The key icon in the Claude sidebar lets you replace or remove the key. Removing it brings back the connection prompt.
+Enter your own [Anthropic API key](https://platform.claude.com/settings/keys) on first launch or choose **Explore without a key** to use the editors and simulator. Pressing Escape also dismisses the dialog. The key icon in the Claude sidebar lets you add, replace or remove a key. If you try to send a message without a key, the dialog reopens and keeps your draft. Press Send again after connecting.
 
 If Anthropic reports low credits or a spending limit, the app offers to replace the key. You can also check billing and keep the current key. The draft and its PDFs stay in the composer. Review any work already done, then press **Send** to retry.
 

@@ -45,8 +45,19 @@ async function checkPages() {
     await wait('#build:enabled');
     assert(await page.evaluate(() => crossOriginIsolated && !!navigator.serviceWorker.controller));
     await wait('#apiDialog[open]');
+    assert.equal(await page.innerText('#keyCancel'), 'Explore without a key');
     await page.keyboard.press('Escape');
-    assert(await page.isVisible('#apiDialog'));
+    await page.locator('#apiDialog').waitFor({ state: 'hidden' });
+    await page.click('[data-target=switch]');
+    await wait('#lamp.on');
+    await page.click('#keySettings');
+    await wait('#apiDialog[open]');
+    await page.click('#keyCancel');
+    assert(await page.isHidden('#apiDialog'));
+    await page.click('#mechTab');
+    await wait('#barePanel');
+    await page.click('#simTab');
+    await page.click('#keySettings');
     assert.equal(await page.locator('#replayPanel,#exampleCase,#openSample,#keySkip').count(), 0);
     for (const path of ['rev-b.js', 'opus-case.json', 'fixtures/enclosure.json'])
       assert(!existsSync('dist/' + path));
@@ -78,7 +89,7 @@ async function checkPages() {
     assert(!(await page.isVisible('#apiDialog')));
     assert.deepEqual(errors, []);
     console.log(
-      'PASS · Pages subpath, isolation on first visit and refresh, key prompt and empty workspace, no backend or external requests',
+      'PASS · Pages subpath, isolation, optional key, simulator and Mechanical without a key, no backend or external requests',
     );
   } finally {
     await browser.close();

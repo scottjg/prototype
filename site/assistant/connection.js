@@ -59,7 +59,6 @@ export function createConnection({ onChange, update }) {
       $('demoNotice').hidden = !sponsored;
     }
     available = enabled || demoSite;
-    $('aiComposer').hidden = !available;
     const where = {
       device: 'Saved on this device',
       tab: 'This tab only',
@@ -69,9 +68,7 @@ export function createConnection({ onChange, update }) {
       ? 'Free demo'
       : enabled
         ? where[storage]
-        : demoSite
-          ? 'Add a key to chat'
-          : 'Connect Claude';
+        : 'Add a key to chat';
     update();
   }
 
@@ -125,8 +122,9 @@ export function createConnection({ onChange, update }) {
 
   function beginTurn() {
     const key = credentials?.get();
-    if (demoSite && !sponsored && !key) {
-      credentials.offerOwnKey();
+    if (hosted && !sponsored && !key) {
+      if (demoSite) credentials.offerOwnKey();
+      else credentials.show();
       return;
     }
     const settings = { model: model.value, effort: effort.value };
@@ -155,7 +153,8 @@ export function createConnection({ onChange, update }) {
     beginTurn,
     handleError,
     get available() {
-      return available;
+      // Hosted visitors can draft before connecting. Only beginTurn can send.
+      return hosted || available;
     },
     get sponsored() {
       return sponsored;

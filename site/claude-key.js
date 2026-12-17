@@ -18,7 +18,7 @@ function write(store, value) {
     return false;
   }
 }
-export function configureKey(onChange, optional = false) {
+export function configureKey(onChange, demoSite = false) {
   const dialog = $('apiDialog'),
     field = $('apiKey'),
     remember = $('keyRemember'),
@@ -34,7 +34,6 @@ export function configureKey(onChange, optional = false) {
     remember.checked = storage === 'device';
     error.hidden = true;
     if (message) fail(message);
-    $('keyOptions').hidden = !key && !optional;
     $('keyForget').hidden = !key;
     $('keyTitle').textContent = billing
       ? 'Use a different API key?'
@@ -46,11 +45,11 @@ export function configureKey(onChange, optional = false) {
     $('keyIntro').hidden = fallback || billing;
     $('keyBillingIssue').hidden = !billing;
     $('keyFallback').hidden = !fallback;
-    $('keyCancel').textContent = fallback
-      ? 'Keep editing without chat'
-      : billing
-        ? 'Keep current key'
-        : 'Cancel';
+    let cancel = 'Cancel';
+    if (fallback) cancel = 'Keep editing without chat';
+    else if (billing) cancel = 'Keep current key';
+    else if (!key && !demoSite) cancel = 'Explore without a key';
+    $('keyCancel').textContent = cancel;
     $('keySubmit').textContent = key ? 'Replace key' : 'Use API key';
     $('keyLabel').textContent = key ? 'New API key' : 'Anthropic API key';
     $('keyInfo').textContent = {
@@ -83,8 +82,7 @@ export function configureKey(onChange, optional = false) {
       if (persist && write('localStorage', next)) storage = 'device';
       else if (!write('sessionStorage', next)) storage = 'memory';
     }
-    if (key || optional) dismiss();
-    else show();
+    dismiss();
     onChange(!!key, storage, billing && !!key);
   }
   $('keyForm').onsubmit = (e) => {
@@ -98,7 +96,7 @@ export function configureKey(onChange, optional = false) {
     change(next, remember.checked);
   };
   $('keyForget').onclick = () => change('', false);
-  if (optional) {
+  if (demoSite) {
     $('demoLogout').hidden = false;
     $('demoLogout').onsubmit = (event) => {
       if (
@@ -117,7 +115,7 @@ export function configureKey(onChange, optional = false) {
   $('keyCancel').onclick = dismiss;
   dialog.oncancel = (e) => {
     e.preventDefault();
-    if (key || optional) dismiss();
+    dismiss();
   };
   window.addEventListener('storage', (event) => {
     if (
@@ -129,13 +127,12 @@ export function configureKey(onChange, optional = false) {
     // Another tab removed or replaced the key. Never switch accounts mid-turn.
     key = '';
     storage = 'tab';
-    if (optional) dismiss();
-    else show();
+    dismiss();
     onChange(false, storage);
   });
   $('useOwnKey').onclick = $('keySettings').onclick = () => show();
   $('keySettings').hidden = false;
-  if (!key && !optional) show();
+  if (!key && !demoSite) show();
   return {
     show,
     offerOwnKey: () => show(null, 'demo'),

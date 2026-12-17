@@ -1011,6 +1011,9 @@ body.reviewing .casePanel {
   margin-top: 14px;
   font-size: 13px;
 }
+.keyOptions:has(#keyForget[hidden]) {
+  justify-content: center;
+}
 #keyForget,
 #keyError {
   color: #a43b24;
