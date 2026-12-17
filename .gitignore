@@ -1,0 +1,23 @@
+firmware/build/
+firmware/sdkconfig*
+!firmware/sdkconfig.defaults
+.DS_Store
+runtime/build/
+runtime/sdkconfig*
+!runtime/sdkconfig.defaults
+
+__pycache__/
+*.pyc
+.env*
+*.env
+node_modules/
+dist/
+.local/
+
+# Local proposal drafts, exported PDFs and typesetting intermediates
+/output/
+/tmp/
+
+*.kicad_prl
+*-backups/
+~*.lck

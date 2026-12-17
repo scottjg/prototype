@@ -1,0 +1,32 @@
+demo.taco.cc {
+	header {
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Embedder-Policy require-corp
+		Cross-Origin-Resource-Policy same-origin
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy same-origin
+	}
+
+	@backend path /api/* /login /logout
+	handle @backend {
+		request_body {
+			max_size 24MiB
+		}
+		reverse_proxy 127.0.0.1:6096 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	handle {
+		forward_auth 127.0.0.1:6096 {
+			uri /session
+		}
+		root * /srv/claude-cad/current/dist
+		header Cache-Control "private, no-cache, must-revalidate"
+		encode gzip
+		file_server {
+			precompressed gzip
+		}
+	}
+}

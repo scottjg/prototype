@@ -1,0 +1,31 @@
+{
+  "meta": {"name":"Bench","version":5},
+  "board": {
+    "background":"rgb(32, 32, 30)",
+    "grid":"rgb(100, 98, 90)",
+    "grid_axes":"rgb(133, 129, 115)",
+    "cursor":"rgb(255, 251, 239)",
+    "copper": {
+      "f":"rgb(221, 104, 70)",
+      "b":"rgb(103, 155, 209)",
+      "in1":"rgb(113, 179, 134)",
+      "in2":"rgb(220, 157, 81)"
+    },
+    "f_silks":"rgb(255, 241, 205)",
+    "b_silks":"rgb(188, 215, 247)",
+    "f_mask":"rgb(207, 149, 124)",
+    "b_mask":"rgb(153, 139, 200)",
+    "f_crtyd":"rgb(199, 133, 165)",
+    "b_crtyd":"rgb(118, 174, 192)",
+    "f_fab":"rgb(221, 208, 167)",
+    "b_fab":"rgb(140, 181, 210)",
+    "plated_hole":"rgb(105, 202, 195)",
+    "via_hole":"rgb(224, 186, 120)",
+    "edge_cuts":"rgb(232, 198, 126)",
+    "margin":"rgb(205, 116, 169)",
+    "outline_area":"rgb(56, 56, 52)",
+    "dwgs_user":"rgb(140, 180, 207)",
+    "cmts_user":"rgb(154, 196, 175)",
+    "ratsnest":"rgb(156, 224, 227)"
+  }
+}

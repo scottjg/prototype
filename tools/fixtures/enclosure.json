@@ -1,0 +1,16 @@
+{
+  "color": "sage",
+  "params": {
+    "wall": 2,
+    "clr": 0.6,
+    "underGap": 4,
+    "ceilZ": 12,
+    "splitZ": 8,
+    "cornerR": 4,
+    "lipClr": 0.2,
+    "ventR": 1.5,
+    "btnClr": 0.4,
+    "btnGap": 0.4
+  },
+  "script": "const wall=params.wall, clr=params.clr, R=params.cornerR, lc=params.lipClr;\nconst W=board.size[0], D=board.size[1], T=board.thickness;\nconst bx=Object.values(board.boxes);\nconst ix0=Math.min(0,...bx.map(b=>b[0][0]))-clr, ix1=Math.max(W,...bx.map(b=>b[1][0]))+clr;\nconst iy0=Math.min(0,...bx.map(b=>b[0][1]))-clr-0.2, iy1=Math.max(D,...bx.map(b=>b[1][1]))+clr;\nconst IW=ix1-ix0, ID=iy1-iy0, cx=(ix0+ix1)/2, cy=(iy0+iy1)/2;\nconst OW=IW+2*wall, OD=ID+2*wall;\nconst zFT=-params.underGap, zB=zFT-wall, zS=params.splitZ, zC=params.ceilZ, zT=zC+wall;\nconst rb=(w,d,h,r,z0)=>roundedBox(w,d,h,Math.max(0.5,r)).translate(cx,cy,z0+h/2);\nlet tray=rb(OW,OD,zS-zB,R,zB).subtract(rb(IW,ID,zS-zFT+1,R-wall,zFT));\nconst posts=[],cuts=[];\nfor(const h of board.holes){const [x,y]=h.center;\n posts.push(cylinder(2.75,-zFT+0.5).translate(x,y,(zFT-0.5)/2));\n cuts.push(cylinder(1.45,20).translate(x,y,0));\n cuts.push(cylinder(2.7,2.4).translate(x,y,zB));}\nconst j1=board.boxes.J1; const ux=(j1[0][0]+j1[1][0])/2, uz=T+1.6;\ncuts.push(roundedBox(12.5,7,12,2).rotate(90,0,0).translate(ux,iy1,uz));\ntray=tray.union(...posts).subtract(...cuts);\nconst lipT=1.2, cW=IW-2*lc-2*lipT, cD=ID-2*lc-2*lipT;\nlet lid=rb(OW,OD,zT-zS,R,zS).union(rb(IW-2*lc,ID-2*lc,2.01,R-wall-lc,zS-2));\nlid=lid.subtract(rb(cW,cD,zC-zS+3,R-wall-lc-lipT,zS-3));\nlid=lid.subtract(box(16,6,2.2).translate(ux,iy1-1,zS-1.1));\nconst lposts=[],lcuts=[];\nfor(const h of board.holes){const [x,y]=h.center;\n lposts.push(cylinder(2.5,zC-T+0.2).translate(x,y,(zC+T+0.2)/2));\n lcuts.push(cylinder(1.05,zC-T-1).translate(x,y,T+(zC-T-1)/2-0.01));}\nconst [sx,sy]=board.anchors.SW1; const sw=board.boxes.SW1;\nconst holeR=3+params.btnClr;\nlposts.push(cylinder(holeR+1.6,zC-zS+0.2).translate(sx,sy,(zS+zC+0.2)/2));\nlid=lid.union(...lposts);\nlcuts.push(cylinder(holeR,40).translate(sx,sy,zC));\nconst d1=board.boxes.D1;\nlcuts.push(roundedBox(d1[1][0]-d1[0][0]+1,d1[1][1]-d1[0][1]+1,20,1.5).translate((d1[0][0]+d1[1][0])/2,(d1[0][1]+d1[1][1])/2,zC));\nconst u=board.boxes.U1, vr=params.ventR, dx=vr*2.4, dy=vr*2.05;\nconst vx0=Math.max(u[0][0],ix0+lc+lipT)+vr+1.5, vx1=u[1][0]-vr-1, vy0=Math.max(u[0][1],iy0+lc+lipT)+vr+1.5, vy1=u[1][1]-vr-1.5;\nlet j=0;\nfor(let y=vy0;y<=vy1;y+=dy,j++){for(let x=vx0+(j%2)*dx/2;x<=vx1;x+=dx){lcuts.push(cylinder(vr,10,6).translate(x,y,zC+1));}}\nlid=lid.subtract(...lcuts);\nconst bz0=sw[1][2]+params.btnGap;\nconst button=cylinder(3,zT+1.5-bz0,40).translate(sx,sy,bz0+(zT+1.5-bz0)/2).union(cylinder(4.5,1,40).translate(sx,sy,bz0+0.5));\nreturn {tray,lid,button};"
+}

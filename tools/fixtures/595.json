@@ -1,0 +1,238 @@
+{
+  "footprint": {
+    "name": "SN74HC595D_SOIC16",
+    "prefix": "U",
+    "page": 23,
+    "evidence": "TI SN74HC595 D (R-PDSO-G16) drawing p.23, top view: pins 1-8 down left side, 9-16 up right side (pin 16 opposite pin 1), pin 1 top-left index area. Pitch 1.27 mm. Body length 9.80-10.00 mm (nom 9.9), body width 3.80-4.00 mm (nom 3.9), lead span 5.80-6.20 mm, lead width 0.31-0.51 mm, height 1.75 max. Pin map p.3: 1 QB, 2 QC, 3 QD, 4 QE, 5 QF, 6 QG, 7 QH, 8 GND, 9 QH', 10 SRCLR, 11 SRCLK, 12 RCLK, 13 OE, 14 SER, 15 QA, 16 VCC. ASSUMPTIONS: the D-package land pattern is not given in this datasheet (only DB/DW/PW/NS), so pads are the user-specified prototype approximation 1.55 x 0.60 mm roundrect at x=+/-2.7 mm (pad outer edge 3.475 mm vs 3.10 mm max lead tip; inner edge 1.925 mm), rows y=+/-4.445 mm at 1.27 pitch. Courtyard assumed 0.25 mm beyond pads (X) and beyond max body length 10.0 mm (Y). Not a manufacturer land pattern; review against IPC-7351 before fabrication.",
+    "body_mm": [
+      3.9,
+      9.9,
+      1.75
+    ],
+    "courtyard_mm": [
+      -3.75,
+      -5.25,
+      3.75,
+      5.25
+    ],
+    "pads": [
+      {
+        "number": "1",
+        "at_mm": [
+          -2.7,
+          -4.445
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "2",
+        "at_mm": [
+          -2.7,
+          -3.175
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "3",
+        "at_mm": [
+          -2.7,
+          -1.905
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "4",
+        "at_mm": [
+          -2.7,
+          -0.635
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "5",
+        "at_mm": [
+          -2.7,
+          0.635
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "6",
+        "at_mm": [
+          -2.7,
+          1.905
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "7",
+        "at_mm": [
+          -2.7,
+          3.175
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "8",
+        "at_mm": [
+          -2.7,
+          4.445
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "9",
+        "at_mm": [
+          2.7,
+          4.445
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "10",
+        "at_mm": [
+          2.7,
+          3.175
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "11",
+        "at_mm": [
+          2.7,
+          1.905
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "12",
+        "at_mm": [
+          2.7,
+          0.635
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "13",
+        "at_mm": [
+          2.7,
+          -0.635
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "14",
+        "at_mm": [
+          2.7,
+          -1.905
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "15",
+        "at_mm": [
+          2.7,
+          -3.175
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      },
+      {
+        "number": "16",
+        "at_mm": [
+          2.7,
+          -4.445
+        ],
+        "size_mm": [
+          1.55,
+          0.6
+        ],
+        "shape": "roundrect"
+      }
+    ]
+  },
+  "model": "const [w,d,h]=body;\nbox('housing',[0,0,0.15+0.75],[w,d,1.5],'#1c1c1e',null,0.15);\npads.forEach(p=>{\n  const s=p.x<0?-1:1;\n  box('foot_'+p.number,[s*2.75,p.y,0.06],[0.9,0.42,0.12],'#c8c8cc');\n  box('bend_'+p.number,[s*2.2,p.y,0.45],[0.2,0.42,0.8],'#c8c8cc');\n  box('shoulder_'+p.number,[s*2.07,p.y,0.85],[0.35,0.42,0.18],'#c8c8cc');\n});\ndisc('pin1_marker',-1.1,-4.1,0.3,1.65,0.04,'#e8e8e8');\nbox('index_bevel',[-w/2+0.15,0,1.62],[0.3,d-0.4,0.06],'#2a2a2d');",
+  "program": {
+    "inputs": [
+      "16",
+      "8",
+      "14",
+      "11",
+      "10",
+      "12",
+      "13"
+    ],
+    "outputs": [
+      "15",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "events": [],
+    "script": "state.shift=0; state.latch=0;\nconst Q=['15','1','2','3','4','5','6','7']; // QA..QH = bit0..bit7\nfunction powered(){return read('16')===1 && read('8')===0;}\nfunction update(){\n  if(!powered()){Q.forEach(p=>drive(p,null)); drive('9',null); return;}\n  const enabled = read('13')===0; // OE active low\n  Q.forEach((p,i)=>drive(p, enabled ? ((state.latch>>i)&1) : null));\n  drive('9',(state.shift>>7)&1); // QH' always driven\n}\nonRisingEdge('11',()=>{\n  if(!powered()) return;\n  if(read('10')!==1){state.shift=0;}\n  else {state.shift=((state.shift<<1)|(read('14')===1?1:0))&0xFF;}\n  update();\n});\nonChange('10',(l)=>{ if(l!==1 && powered()){state.shift=0;} update(); });\nonRisingEdge('12',()=>{ if(!powered()) return; state.latch=state.shift; update(); });\nonChange('13',()=>update());\nonChange('16',()=>update());\nonChange('8',()=>update());\nupdate();"
+  }
+}

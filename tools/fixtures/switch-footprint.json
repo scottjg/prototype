@@ -1,0 +1,45 @@
+{
+  "name": "BT-42",
+  "prefix": "SW",
+  "page": 1,
+  "evidence": "Top view, PCB land pattern. Body centered between the contacts.",
+  "body_mm": [
+    5,
+    4.2,
+    3.8
+  ],
+  "courtyard_mm": [
+    -2.9,
+    -2.5,
+    2.9,
+    2.5
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "at_mm": [
+        0,
+        -1.5
+      ],
+      "size_mm": [
+        1.6,
+        1.6
+      ],
+      "shape": "circle",
+      "drill_mm": 0.85
+    },
+    {
+      "number": "2",
+      "at_mm": [
+        0,
+        1.5
+      ],
+      "size_mm": [
+        1.6,
+        1.6
+      ],
+      "shape": "circle",
+      "drill_mm": 0.85
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Bench runs the KiCad PCB Editor via PCBJam. The precompiled combined engine
+and runtime files use the kicad_editor v0.4.4 release from the v0.4.5 manifest.
+Verify the unmodified engine bytes with engine.sha256. The Bench iframe
+host and bridge are supplied as index.html and bridge.js.
+
+PCBJam source and build instructions, including the KiCad and wxWidgets forks
+https://github.com/PCBJam/pcbjam/tree/v0.4.4
+git clone --branch v0.4.4 --recurse-submodules https://github.com/PCBJam/pcbjam.git
+
+Release manifest
+https://cdn.pcbjam.com/wasm/manifest-v0.4.5.json
+
+Licenses and corresponding source
+https://www.pcbjam.com/licenses/
+https://www.kicad.org/
+
+KiCad and PCBJam use the GNU GPL v3. See LICENSE.
+See wxWindows-LICENSE.txt and LGPL-2.0.txt for wxWidgets. The wxWidgets
+WebAssembly port files use LGPL v2 without the wxWindows binary exception.

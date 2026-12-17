@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Claude CAD · ESP32-S3</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mechanical.css" />
+    <link rel="stylesheet" href="assistant.css" />
+  </head>
+  <body class="chatOpen">
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="8" fill="#c6613f" />
+            <path
+              d="M5 17h5l3-9 5 16 3-9 2 2h4"
+              stroke="#fffaf3"
+              stroke-width="2.1"
+              fill="none"
+              stroke-linejoin="round"
+            /></svg
+          >Claude CAD
+        </div>
+        <span class="slash">/</span><span class="crumb">ESP32-S3</span>
+        <nav class="views" aria-label="Workspace">
+          <button id="simTab" aria-pressed="true">Simulator</button>
+          <button id="schTab" disabled aria-pressed="false">Schematic</button>
+          <button id="pcbTab" disabled aria-pressed="false">PCB editor</button>
+          <button id="mechTab" disabled aria-pressed="false">Mechanical</button>
+        </nav>
+        <div class="schActions">
+          <span id="schName">Bench-01.kicad_sch</span>
+          <button class="quiet" id="schFit" disabled title="Fit schematic">Fit</button>
+          <button class="quiet" id="schExport" disabled title="Download .kicad_sch">
+            Download
+          </button>
+          <button class="quiet" id="schSync" disabled>Update PCB…</button>
+        </div>
+        <div class="pcbActions">
+          <span id="pcbName"></span>
+          <button class="quiet" id="pcbFit" disabled title="Fit board" aria-label="Fit board">
+            <svg viewBox="0 0 20 20">
+              <path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4" />
+              <rect x="6" y="7" width="8" height="6" rx="1" />
+            </svg>
+          </button>
+          <button
+            class="quiet"
+            id="pcbExport"
+            disabled
+            title="Download current .kicad_pcb"
+            aria-label="Download board"
+          >
+            <svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>
+          </button>
+        </div>
+        <span id="run" role="status">Booting</span>
+        <button disabled id="reset" class="quiet" title="Reboot the emulated chip">
+          <svg viewBox="0 0 20 20"><path d="M3 4v5h5M3.6 8a7 7 0 1 1 .7 5" /></svg>Reset
+        </button>
+        <button
+          id="askClaude"
+          class="quiet"
+          aria-controls="assistant"
+          aria-expanded="true"
+          title="Ask Claude"
+          aria-label="Ask Claude"
+        >
+          <svg viewBox="0 0 24 24" class="spark">
+            <path d="m12 1 .1 22M1 12h22M2.5 6.5l19 11m-15-15 11 19m0-19-11 19m-4-4 19-11" /></svg
+          ><span>Ask Claude</span>
+        </button>
+      </div>
+    </header>
+    <dialog id="apiDialog" aria-labelledby="keyTitle">
+      <form id="keyForm" autocomplete="off" method="dialog">
+        <div class="keyBrand">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 1 .1 22M1 12h22M2.5 6.5l19 11m-15-15 11 19m0-19-11 19m-4-4 19-11" />
+          </svg>
+          Claude CAD
+        </div>
+        <h2 id="keyTitle">Connect Claude</h2>
+        <p id="keyIntro">
+          Enter your Anthropic API key to inspect the PCB, debug firmware and design enclosures with
+          Claude.
+        </p>
+        <p id="keyFallback" hidden>
+          Free demo credits are unavailable. You can keep editing or use your own Anthropic API key
+          for chat. Review your work before pressing Send. Adding a key won’t resend anything.
+        </p>
+        <p id="keyBillingIssue" hidden>
+          This key has insufficient credits or has reached a spending limit.
+          <a href="https://platform.claude.com/spending/billing" target="_blank" rel="noreferrer"
+            >Check API billing ↗</a
+          >
+          or enter a key with available credits. Replacing the key won’t resend anything.
+        </p>
+        <p id="keyInfo" hidden></p>
+        <div class="keyLabels">
+          <label id="keyLabel" for="apiKey">Anthropic API key</label
+          ><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer"
+            >Get a key ↗</a
+          >
+        </div>
+        <input
+          type="password"
+          id="apiKey"
+          spellcheck="false"
+          placeholder="sk-ant-…"
+          autocomplete="off"
+          autocapitalize="off"
+          aria-describedby="keyPrivacy keyError"
+          autofocus
+        />
+        <div id="keyError" role="alert" hidden></div>
+        <label class="remember"
+          ><input type="checkbox" id="keyRemember" />Remember on this device</label
+        >
+        <p id="keyPrivacy">
+          By default, the key stays in this tab. Scripts on this site can read browser storage. Only
+          save a key on a trusted device.
+        </p>
+        <p class="keyBilling">
+          Messages go directly to Anthropic and use your API credits. Claude can request board
+          details, firmware, simulator logs, design source and 3D snapshots.
+        </p>
+        <button class="quiet" id="keySubmit" type="submit">Use API key</button>
+        <div class="keyOptions" id="keyOptions" hidden>
+          <button type="button" id="keyCancel">Cancel</button
+          ><button type="button" id="keyForget">Remove key</button>
+        </div>
+      </form>
+    </dialog>
+    <section id="assistant" aria-label="Claude sidebar">
+      <div class="aiHead">
+        <svg viewBox="0 0 24 24" class="spark">
+          <path d="m12 1 .1 22M1 12h22M2.5 6.5l19 11m-15-15 11 19m0-19-11 19m-4-4 19-11" />
+        </svg>
+        <strong>Claude</strong>
+        <button
+          id="guideToggle"
+          aria-controls="walkthrough"
+          aria-expanded="true"
+          title="Toggle walkthrough"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M10 5C8 3 5 3 2 3.5v12c3-.5 6-.5 8 1.5 2-2 5-2 8-1.5v-12C15 3 12 3 10 5Zm0 0v12"
+            /></svg
+          >Guide
+        </button>
+        <button id="keySettings" title="API key settings" aria-label="API key settings" hidden>
+          <svg viewBox="0 0 24 24"><path d="M10 14a6 6 0 1 1 3 3L9 21H3v-5l5-5M17 7h.1" /></svg>
+        </button>
+        <button id="newChat" title="New conversation" aria-label="New conversation">
+          <svg viewBox="0 0 20 20">
+            <path
+              d="M10 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-6M8 12l3-.5 7-7L15.5 2l-7 7Z"
+            />
+          </svg>
+        </button>
+        <button id="aiClose" aria-label="Close Claude" title="Close Claude">
+          <svg viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5" /></svg>
+        </button>
+      </div>
+      <div id="conversation">
+        <section id="walkthrough" aria-label="Claude CAD walkthrough">
+          <div class="guideSteps" role="group" aria-label="Walkthrough steps">
+            <button aria-label="Step 1, Simulator" aria-current="step"></button>
+            <button aria-label="Step 2, Mechanical"></button>
+            <button aria-label="Step 3, OLED display"></button>
+          </div>
+          <div id="guidePages" aria-live="polite">
+            <section>
+              <div class="guideCopy" tabindex="0">
+                <div class="guideLabel">1 of 3 · Simulator</div>
+                <h2>Light up the LED</h2>
+                <p>
+                  What you're looking at is a circuit board with an ESP32-S3 microcontroller running
+                  under emulation, entirely in your browser.
+                </p>
+                <p>
+                  Try clicking the orange <button data-target="switch">SW1</button> button. The
+                  firmware running on the ESP32 detects the button press and lights up the LED for
+                  half a second. The simulator figures out which GPIO pins the button and LED are
+                  connected to by reading the KiCad design.
+                </p>
+                <p>
+                  You can edit the firmware in <button data-target="sourceTab">main.c</button> using
+                  Monaco (the editor behind VS Code), recompile it in your browser, and see its
+                  output in the <button data-target="serialTab">Serial monitor</button>.
+                </p>
+                <p>
+                  Let's try making a change that requires modifying both the hardware and firmware.
+                </p>
+                <p class="guideHint">
+                  You'll get a chance to review each change before applying it.
+                </p>
+              </div>
+              <!-- prettier-ignore -->
+              <button class="guidePrompt"><span>Try asking Claude</span>Add a second button and LED on spare GPIOs. Update the firmware so each button pulses its own LED.</button>
+            </section>
+            <section hidden>
+              <div class="guideCopy" tabindex="0">
+                <div class="guideLabel">2 of 3 · Mechanical</div>
+                <h2>Design a case</h2>
+                <p>
+                  The 3D model you're looking at here is generated directly from the KiCad circuit
+                  board design. It's the same model you were interacting with in the simulator.
+                </p>
+                <p>
+                  Claude has access to the dimensions of the board, the location of each component,
+                  mounting holes, etc. It can use this information to write a parametric CAD model
+                  of an enclosure, which is then rendered and checked for interference with the
+                  board.
+                </p>
+                <p>
+                  Once you've applied the design, try switching between
+                  <strong>Exploded</strong> and <strong>Assembled</strong> views. You can even press
+                  the buttons through the enclosure and interact with the running firmware.
+                </p>
+                <p>Leave <strong>Follow PCB</strong> enabled for the next step.</p>
+              </div>
+              <!-- prettier-ignore -->
+              <button class="guidePrompt"><span>Try asking Claude</span>Design a two-piece case with rounded corners, working buttons, visible LEDs and a USB-C opening. Size it from the board so it adapts if the PCB grows.</button>
+            </section>
+            <section hidden>
+              <div class="guideCopy" tabindex="0">
+                <div class="guideLabel">3 of 3 · OLED display</div>
+                <h2>Draw a cow on an OLED</h2>
+                <p>Let's try something a little more ambitious.</p>
+                <p>
+                  Below are two datasheets for an OLED display. One describes the physical
+                  dimensions and pinout of the module. The other describes the protocol used to
+                  communicate with its controller.
+                </p>
+                <div class="guideFiles">
+                  <a
+                    href="datasheets/ER-OLEDM0.96-1_Series_Datasheet.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >OLED module <span>Full PDF ↗</span></a
+                  >
+                  <a href="datasheets/SSD1306.pdf" target="_blank" rel="noopener"
+                    >SSD1306 controller <span>Full PDF ↗</span></a
+                  >
+                </div>
+                <p>
+                  Claude CAD doesn't have a built-in simulation of this display. As part of adding
+                  it to the board, Claude will have to write one in JavaScript based on its
+                  understanding of the datasheets. It'll also need to generate a footprint and 3D
+                  model, modify the schematic, place and route the display, and write the firmware
+                  to drive it.
+                </p>
+                <p>
+                  When it's finished, take a look at the
+                  <button data-target="simTab">Simulator</button>. The pixels you're seeing on the
+                  display are the result of the emulated ESP32 communicating with the AI-generated
+                  display simulator over I²C.
+                </p>
+                <p>
+                  Then head back to <button data-target="mechTab">Mechanical</button> and see how
+                  the enclosure has changed to accommodate the display.
+                </p>
+              </div>
+              <!-- prettier-ignore -->
+              <button class="guidePrompt"><span>Attach both PDFs &amp; draft prompt</span>Add this OLED to the board and draw a cow on it in firmware. Create or update the case with a window over the screen.</button>
+            </section>
+          </div>
+          <div class="guideNav">
+            <button id="guideBack">Skip guide</button>
+            <button id="guideNext">Mechanical →</button>
+          </div>
+        </section>
+        <!-- Button text is copied verbatim into the composer. -->
+        <!-- prettier-ignore -->
+        <div id="aiIntro">
+          <h2>Work with Claude</h2>
+          <p>Edit the schematic, add parts, reroute traces, debug firmware or design a case. Review changes before applying them.</p>
+          <button id="debugLed">The LED stopped working after my last board revision. Can you find the problem, fix it and test it?</button>
+          <button id="changeValue">Change R1 to 470 ohms in the schematic.</button>
+          <button id="moveLed">Move D1 3 mm to the right in KiCad.</button>
+          <button id="routeLed">Move D1 3 mm to the right and reroute its signal trace. Check the result in KiCad.</button>
+          <button>Design a tabletop case with a honeycomb grille above the ESP32 and an accessible button.</button>
+          <button>Which components set the minimum case height?</button>
+        </div>
+        <div id="aiLog" role="log" aria-label="Conversation"></div>
+      </div>
+      <div id="aiBottom">
+        <div id="moveReview" hidden>
+          <div class="reviewHead"><strong id="moveTitle"></strong><span>PCB preview</span></div>
+          <div class="reviewBody" tabindex="0">
+            <canvas
+              id="moveMap"
+              width="540"
+              height="230"
+              aria-label="Footprint bounds with original position dashed and proposed position in orange"
+            ></canvas>
+            <div id="moveCoords"></div>
+            <p id="moveWarning"></p>
+            <p id="moveNext" hidden></p>
+            <button class="quiet" id="inspectFootprint" hidden>Review footprint</button>
+            <details id="routeCode" hidden>
+              <summary>PCB script</summary>
+              <pre id="routeScript"></pre>
+            </details>
+          </div>
+          <div class="aiButtons">
+            <button id="moveDiscard" class="quiet">Discard</button
+            ><button id="moveApply" class="quiet positive">Apply in KiCad</button>
+          </div>
+        </div>
+        <div id="fwReview" hidden>
+          <div class="reviewHead"><strong id="fwTitle"></strong><span>Running preview</span></div>
+          <p id="fwNext" hidden></p>
+          <div id="fwDiff" tabindex="0">
+            <div id="fwRemoved"></div>
+            <div id="fwAdded"></div>
+          </div>
+          <div class="aiButtons">
+            <button id="fwDiscard" class="quiet">Discard</button
+            ><button id="fwApply" class="quiet positive">Apply firmware</button>
+          </div>
+        </div>
+        <div id="aiReview" hidden>
+          <div class="reviewHead">
+            <strong id="aiTitle"></strong><button id="aiEdit">Edit source</button>
+          </div>
+          <div class="reviewBody" tabindex="0">
+            <p id="aiDiff"></p>
+            <p id="aiFit"></p>
+          </div>
+          <div class="aiButtons">
+            <button id="aiDiscard" class="quiet">Discard</button
+            ><button class="quiet positive" id="aiApply">Apply design</button>
+          </div>
+        </div>
+        <div id="aiUndoRow" hidden>Design applied <button id="aiUndo">Undo</button></div>
+        <button id="guideContinue" hidden>
+          <span id="guideProgress"></span>
+          <strong id="guideDestination"></strong>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path />
+          </svg>
+        </button>
+        <form id="aiComposer">
+          <p id="demoNotice" hidden>
+            Free demo · Messages, attachments and tool results go through this server to Anthropic.
+            <button type="button" id="useOwnKey">Use your own key</button>
+          </p>
+          <input type="file" id="pdfFile" multiple hidden accept="application/pdf,.pdf" />
+          <div id="pdfChip" hidden>
+            <div id="pdfList" aria-live="polite"></div>
+            <small>Sent to Claude with this message</small>
+          </div>
+          <div id="pdfError" hidden role="alert"></div>
+          <textarea
+            id="aiInput"
+            rows="3"
+            placeholder="Ask about your board…"
+            maxlength="4000"
+            aria-label="Message Claude"
+          ></textarea>
+          <div class="aiSendLine">
+            <button
+              type="button"
+              id="pdfAttach"
+              aria-label="Attach PDF datasheets"
+              title="Attach PDFs · 16 MiB total"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="m20.5 11.5-8.8 8.8a6 6 0 0 1-8.5-8.5l9.5-9.5a4 4 0 0 1 5.7 5.7l-9.5 9.5a2 2 0 1 1-2.8-2.8l8.8-8.8"
+                />
+              </svg>
+            </button>
+            <select id="aiModel" aria-label="Claude model" title="Model"></select>
+            <select id="aiEffort" aria-label="Reasoning effort" title="Reasoning effort"></select>
+            <button id="aiSend" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 20 20"><path d="M10 16V4m-6 6 6-6 6 6" /></svg>
+            </button>
+            <button id="aiStop" hidden type="button" aria-label="Stop response">
+              <svg viewBox="0 0 20 20">
+                <rect x="5" y="5" width="10" height="10" rx="1" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </form>
+        <div class="aiFooter">
+          <span id="aiContext"></span><span id="aiStatus">Claude Code</span>
+          <form id="demoLogout" method="post" action="/logout" hidden>
+            <button type="submit">Sign out</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <dialog id="footprintDialog" aria-labelledby="fpTitle">
+      <form method="dialog">
+        <div>
+          <strong id="fpTitle"></strong>
+          <div id="fpSource"></div>
+        </div>
+        <button class="quiet">Close</button>
+      </form>
+      <div class="fpDetails">
+        <canvas
+          id="fpDrawing"
+          width="960"
+          height="820"
+          aria-label="Footprint top view in millimeters"
+        ></canvas>
+        <section>
+          <strong>Top view · mm</strong>
+          <p id="fpBody"></p>
+          <div class="padTable">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pad</th>
+                  <th>X, Y</th>
+                  <th>Size</th>
+                  <th>Drill</th>
+                </tr>
+              </thead>
+              <tbody id="fpPads"></tbody>
+            </table>
+          </div>
+          <p id="fpEvidence"></p>
+        </section>
+      </div>
+      <footer>
+        <span>Check pin 1, pitch and drills against the drawing before use.</span
+        ><button id="fpSave" class="quiet positive">Download .kicad_mod</button>
+      </footer>
+    </dialog>
+    <dialog id="caseCode" aria-label="Enclosure source">
+      <div class="reviewHead">
+        <h2>Enclosure source</h2>
+        <button id="closeCode" aria-label="Close source">×</button>
+      </div>
+      <div class="codeTools">
+        <button id="cadJsonTab" aria-pressed="true">Design JSON</button>
+        <button id="cadJsTab" aria-pressed="false">JavaScript</button>
+      </div>
+      <textarea
+        id="cadSource"
+        aria-label="CAD program"
+        spellcheck="false"
+        maxlength="64000"
+        wrap="off"
+      ></textarea>
+      <textarea
+        hidden
+        id="cadScript"
+        aria-label="CAD JavaScript"
+        placeholder="// Start from the board in mm. See CAD reference for the measured inputs.&#10;const [w, d] = board.size;&#10;const plate = box(w, d, 2).translate(w / 2, d / 2, -5);&#10;return { plate };"
+        spellcheck="false"
+        maxlength="16000"
+        wrap="off"
+      ></textarea>
+      <div class="cadRuntime">
+        <span>QuickJS · Manifold</span> <span>Local sandbox · mm · degrees</span>
+      </div>
+      <details>
+        <summary>CAD reference</summary>
+        <p id="cadHelp"></p>
+      </details>
+      <p id="cadError" role="alert"></p>
+      <div class="aiButtons">
+        <button class="quiet" id="saveCode">Download JSON</button
+        ><button class="quiet positive" id="previewCode">Preview</button>
+      </div>
+    </dialog>
+    <section id="schWorkspace" aria-label="KiCad schematic editor" hidden>
+      <div id="schFrame"></div>
+      <div id="schStatus" hidden role="status"></div>
+      <div id="schBanner" hidden>Proposed schematic · Review in Claude</div>
+    </section>
+    <dialog id="syncDialog" aria-labelledby="syncTitle">
+      <strong id="syncTitle">Update PCB from schematic</strong>
+      <p id="syncDetails" role="status"></p>
+      <div class="aiButtons">
+        <button class="quiet" id="syncCancel">Cancel</button
+        ><button class="quiet positive" id="syncApply" disabled>Update PCB</button>
+      </div>
+    </dialog>
+    <section id="pcbWorkspace" aria-label="KiCad PCB editor" hidden>
+      <div id="pcbFrame"></div>
+      <div id="pcbBanner" hidden>Proposed PCB · Review in Claude</div>
+      <div id="pcbLoading" role="status">
+        <div class="spinner"></div>
+        <strong id="pcbProgress">Starting KiCad…</strong
+        ><span id="pcbDetails">KiCad 10 · PCBJam WebAssembly</span
+        ><button class="quiet" id="pcbRetry" hidden>Retry</button>
+      </div>
+      <div id="pcbMessage" hidden role="status">
+        <span></span><button aria-label="Dismiss">×</button>
+      </div>
+    </section>
+    <section class="wrap" id="mechanical" aria-label="Mechanical design" hidden>
+      <div class="boardTitle">
+        <h1>Enclosure</h1>
+        <span id="caseSource"></span>
+        <button id="boardOnly" hidden disabled class="quiet" aria-pressed="false">
+          Board only
+        </button>
+        <button id="editCode" class="quiet" disabled>
+          <svg viewBox="0 0 20 20"><path d="m6 5-4 5 4 5m8-10 4 5-4 5M12 3 8 17" /></svg>Source
+        </button>
+        <div class="caseExport">
+          <button
+            id="caseExport"
+            class="quiet"
+            aria-expanded="false"
+            aria-controls="caseFiles"
+            disabled
+          >
+            <svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>Export STL
+            <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg>
+          </button>
+          <div id="caseFiles" hidden></div>
+        </div>
+      </div>
+      <div class="caseLayout">
+        <div class="caseStage">
+          <div class="caseViewport">
+            <canvas
+              id="caseCanvas"
+              aria-label="Enclosure assembly. Drag to orbit, scroll to zoom."
+            ></canvas>
+            <div id="caseLoading" role="status">Loading board…</div>
+            <div class="caseBar">
+              <div id="caseModes" role="group" aria-label="Assembly view">
+                <button data-mode="assembled" aria-pressed="false">Assembled</button>
+                <button data-mode="exploded" aria-pressed="true">Exploded</button>
+                <button data-mode="xray" aria-pressed="false">X-ray</button>
+              </div>
+              <div class="caseCamera">
+                <button id="caseMinus" title="Zoom out" aria-label="Zoom out">
+                  <svg viewBox="0 0 20 20"><path d="M4 10h12" /></svg>
+                </button>
+                <button id="casePlus" title="Zoom in" aria-label="Zoom in">
+                  <svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" /></svg>
+                </button>
+                <button id="caseHome" title="Reset camera" aria-label="Reset camera">
+                  <svg viewBox="0 0 20 20">
+                    <path d="m10 2 7.5 4v8L10 18l-7.5-4V6L10 2ZM2.5 6l7.5 4 7.5-4M10 10v8" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="caseHint" class="caseHint">Drag to orbit · Scroll to zoom</div>
+          </div>
+          <div class="caseFooter">
+            <span id="caseSize"></span>
+            <span id="caseCheck" role="status"></span>
+          </div>
+        </div>
+        <div id="barePanel" hidden>
+          <h2>Design an enclosure</h2>
+          <p>
+            Describe the fit, mounting position and controls you need. Claude will design each part
+            from the board measurements.
+          </p>
+          <button class="quiet" id="generateCase">Design with Claude</button>
+          <div class="caseSection">
+            <h2>Board geometry</h2>
+            <div id="boardStats"></div>
+          </div>
+        </div>
+        <div class="casePanel" hidden>
+          <div class="caseHeading">
+            <h2>Assembly</h2>
+            <span id="partCount"></span>
+          </div>
+          <div id="partList"></div>
+          <div class="caseSection" id="parameterSection">
+            <h2>Design parameters</h2>
+            <div class="caseInputs" id="caseParams"></div>
+          </div>
+          <div class="caseLine">
+            <span>Shell color</span>
+            <div id="caseColors" role="group" aria-label="Shell color">
+              <button
+                data-color="#d5dedb"
+                aria-label="Porcelain"
+                title="Porcelain"
+                aria-pressed="true"
+              ></button>
+              <button
+                data-color="#679681"
+                aria-label="Sage"
+                title="Sage"
+                aria-pressed="false"
+              ></button>
+              <button
+                data-color="#547797"
+                aria-label="Ocean"
+                title="Ocean"
+                aria-pressed="false"
+              ></button>
+              <button
+                data-color="#384044"
+                aria-label="Graphite"
+                title="Graphite"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+          <div class="caseSection">
+            <h2>Measured fit</h2>
+            <div id="caseWarnings" role="status" hidden></div>
+            <div id="distances"></div>
+            <details id="otherChecks">
+              <summary>More measurements</summary>
+              <div id="allDistances"></div>
+            </details>
+            <p>
+              Gaps use the PCB outline and estimated component boxes. Zero can mean intended
+              contact. Check port access and button travel.
+            </p>
+          </div>
+          <div class="caseSection">
+            <label class="caseLine"
+              ><strong>Follow PCB</strong><input id="follow" role="switch" type="checkbox" checked
+            /></label>
+            <p id="caseLink"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="wrap">
+      <div class="boardTitle">
+        <h1 id="benchTitle">Button &amp; LED</h1>
+        <button class="quiet" id="programs" disabled aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18" /></svg>
+          Simulation code
+        </button>
+        <button class="quiet" id="wiring" disabled aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20">
+            <circle cx="4" cy="5" r="2" />
+            <circle cx="16" cy="15" r="2" />
+            <path d="M6 5h4l4 4h4M2 11h4l4 4h4" />
+          </svg>
+          <span id="wiringLabel">KiCad wiring</span>
+        </button>
+      </div>
+      <dialog id="connections" aria-labelledby="wiringTitle">
+        <div class="wiringHead">
+          <h2 id="wiringTitle">KiCad wiring</h2>
+          <button id="closeWiring" aria-label="Close wiring">×</button>
+        </div>
+        <p class="boardFile" id="boardFile"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Signal path</th>
+              <th>GPIO</th>
+            </tr>
+          </thead>
+          <tbody id="paths"></tbody>
+        </table>
+        <p id="wiringNote"></p>
+        <p class="wiringInfo">
+          Try Rev B to move the LED to another GPIO. Switching boards restarts the same firmware.
+          Local files can change controls, placement and routing. Keep the ESP32-S3 module and use
+          supported footprints.
+        </p>
+        <p id="boardFeedback" role="status" hidden></p>
+        <div class="wiringActions">
+          <a href="model/Bench-01.kicad_pcb" download="Bench-01.kicad_pcb">Download original</a>
+          <button class="quiet" id="sampleBoard">Try Rev B</button>
+          <button class="quiet" id="originalBoard" hidden>Restore Rev A</button>
+          <button class="quiet" id="loadBoard">Load .kicad_pcb</button>
+          <input type="file" id="pcbFile" accept=".kicad_pcb" hidden />
+        </div>
+      </dialog>
+      <dialog id="programDialog" aria-labelledby="programTitle">
+        <div class="wiringHead">
+          <h2 id="programTitle">Simulation code</h2>
+          <button class="quiet" id="closePrograms">Close</button>
+        </div>
+        <div id="programParts"></div>
+        <div id="programPins"></div>
+        <div class="programGrid">
+          <div>
+            <h3>JavaScript</h3>
+            <pre id="programText"></pre>
+          </div>
+          <div>
+            <h3>Live state</h3>
+            <pre id="programState"></pre>
+          </div>
+        </div>
+        <div id="programActions"></div>
+        <div class="wiringActions">
+          <small>Review the prompt and optionally attach a datasheet.</small
+          ><button class="quiet" id="regenerate">Generate with Claude</button>
+        </div>
+      </dialog>
+      <section class="bench">
+        <div class="stage">
+          <div class="device" id="device" data-view="loading">
+            <canvas id="pcb" aria-label="Bench 01, ESP32-S3 board. Drag to tilt."></canvas>
+            <span id="loadingBoard" role="status">Loading KiCad board…</span>
+            <div
+              id="jp1"
+              data-position="right"
+              role="group"
+              aria-label="Jumper"
+              aria-describedby="jumperHint"
+            >
+              <button id="jpLeft" disabled></button><button id="jpRight" disabled></button>
+            </div>
+          </div>
+          <div class="viewTools" hidden>
+            <button
+              id="zoom"
+              aria-pressed="false"
+              aria-label="Zoom to controls"
+              title="Zoom to controls"
+            >
+              <svg viewBox="0 0 20 20">
+                <circle cx="8.5" cy="8.5" r="5.9" />
+                <path d="m13 13 4.5 4.5M6 8.5h5" />
+                <path class="plus" d="M8.5 6v5" />
+              </svg>
+            </button>
+            <button
+              id="flip"
+              aria-pressed="false"
+              aria-label="Show back of board"
+              title="Show back of board"
+            >
+              <svg viewBox="0 0 20 20">
+                <path d="M10 2v2m0 3v2m0 3v2m0 3v1M7 4 2 6v8l5 2ZM13 4l5 2v8l-5 2Z" />
+              </svg>
+            </button>
+            <button id="home" aria-label="Reset 3D view" title="Reset 3D view">
+              <svg viewBox="0 0 20 20">
+                <path d="m10 2 7.5 4v8L10 18l-7.5-4V6L10 2ZM2.5 6l7.5 4 7.5-4M10 10v8" />
+              </svg>
+            </button>
+          </div>
+          <div class="hint" id="hint">
+            <span id="jumperHint"
+              >Click a pin to move the shunt. Click the shunt to remove it.</span
+            >
+          </div>
+        </div>
+        <aside>
+          <div class="jpTitle">
+            <h2 id="jumperName">Jumper</h2>
+            <span id="connection">Pins 2–3</span>
+          </div>
+          <div class="jpSignals">
+            <div class="track"><span id="leftGPIO"></span><b id="leftLevel">—</b></div>
+            <div class="track"><span id="rightGPIO"></span><b id="rightLevel">—</b></div>
+          </div>
+          <div id="help" aria-live="polite">Waiting for firmware…</div>
+          <div class="scope-title">
+            <h2>GPIO trace</h2>
+            <span>Last 5 s</span>
+          </div>
+          <div id="deviceOutputs" hidden aria-live="polite"></div>
+        </aside>
+      </section>
+      <section class="terminal">
+        <div class="bar">
+          <button id="sourceTab" aria-pressed="true">
+            <svg viewBox="0 0 20 20"><path d="M6 6 2 10l4 4m8-8 4 4-4 4M12 3 8 17" /></svg>main.c
+          </button>
+          <button id="serialTab" aria-pressed="false">
+            <svg viewBox="0 0 20 20"><path d="m3 5 5 5-5 5m7 0h7" /></svg>Serial monitor
+          </button>
+          <button id="clear" hidden>Clear</button>
+          <button id="build" disabled title="Build &amp; Run (⌘ or Ctrl + Enter)">
+            <svg viewBox="0 0 18 18">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M4 2.8Q4 2 5 2.5L15 8.6Q15.6 9 15 9.4L5 15.5Q4 16 4 15.2Z"
+              /></svg
+            >Build &amp; Run
+          </button>
+        </div>
+        <div id="notice" hidden>
+          <div id="result" role="status"></div>
+          <button id="hideNotice" aria-label="Dismiss message">×</button>
+        </div>
+        <div id="editor" aria-label="C firmware"></div>
+        <div id="logs" role="log" aria-label="Firmware serial output" tabindex="0" hidden></div>
+        <div class="statusbar">
+          <span id="change">Loading editor…</span>
+          <button
+            id="restore"
+            disabled
+            title="Restore the example source (undo with ⌘ or Ctrl + Z)"
+          >
+            Restore example
+          </button>
+          <a href="main.c" download="main.c" id="download">Download C</a>
+          <span id="port" hidden>UART0</span>
+        </div>
+      </section>
+      <footer>
+        <span>esp32sim &nbsp;·&nbsp; WebAssembly</span
+        ><a href="kicad/NOTICE.txt" target="_blank" rel="noopener">KiCad source &amp; licenses</a
+        ><span>ESP-IDF 5.5.5 &nbsp;·&nbsp; 4 MB flash</span>
+      </footer>
+    </main>
+    <script src="monaco/vs/loader.js"></script>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+[Unit]
+Description=Claude CAD streaming demo
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/srv/claude-cad/current
+Environment=DEMO_ORIGIN=https://demo.taco.cc
+# Return large temporary PDF buffers to the OS between requests.
+Environment=MALLOC_ARENA_MAX=2 MALLOC_MMAP_THRESHOLD_=131072
+EnvironmentFile=-/etc/claude-cad/demo.env
+EnvironmentFile=/etc/claude-cad/access.env
+ExecStart=/usr/bin/node --max-old-space-size=96 --max-semi-space-size=4 demo/proxy.mjs
+Restart=on-failure
+RestartSec=3
+MemoryMax=220M
+LimitCORE=0
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

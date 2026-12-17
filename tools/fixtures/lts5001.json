@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "outputs": [],
+  "events": [],
+  "script": "// LTS-5001AWC common-anode 7-seg: anodes pins 3 & 8 (internally tied).\n// Segment lights when anode is high and its cathode is driven low.\nconst seg = {A:'7', B:'6', C:'4', D:'2', E:'1', F:'9', G:'10', DP:'5'};\nstate.lit = {};\nstate.anode = 0;\nfunction refresh(){\n  const a3 = read('3'), a8 = read('8');\n  const anode = (a3 === 1 || a8 === 1) ? 1 : 0;\n  state.anode = anode;\n  for (const name in seg) {\n    const on = anode === 1 && read(seg[name]) === 0;\n    state.lit[name] = on;\n    emit(name, on);\n  }\n}\n['1','2','3','4','5','6','7','8','9','10'].forEach(p => onChange(p, refresh));\nrefresh();"
+}

@@ -1,0 +1,94 @@
+{
+  "board": "Bench-01",
+  "units": "mm",
+  "origin": "upper left of bounding box, X right, Y down viewed from front",
+  "glb": "Bench-01.glb",
+  "glb_axes": "mm to m, board XY to GLB XZ, GLB Y up",
+  "size": [
+    72,
+    40
+  ],
+  "mounting_holes": [
+    [
+      3.5,
+      3.5
+    ],
+    [
+      68.5,
+      3.5
+    ],
+    [
+      68.5,
+      36.5
+    ],
+    [
+      3.5,
+      36.5
+    ]
+  ],
+  "controls": {
+    "SW1": {
+      "center": [
+        49.0,
+        20.25
+      ],
+      "kind": "momentary",
+      "gpio": 5,
+      "active": "low",
+      "net": "BUTTON"
+    },
+    "D1": {
+      "center": [
+        61.0,
+        20.25
+      ],
+      "kind": "led",
+      "gpio": 17,
+      "active": "high",
+      "net": "LED",
+      "series": "R1",
+      "color": "amber"
+    },
+    "JP1": {
+      "center": [
+        55.0,
+        7.6
+      ],
+      "kind": "jumper",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "HOLD",
+          "center": [
+            52.46,
+            7.6
+          ],
+          "gpio": 6
+        },
+        {
+          "pin": 2,
+          "net": "GND",
+          "center": [
+            55.0,
+            7.6
+          ],
+          "gpio": null
+        },
+        {
+          "pin": 3,
+          "net": "PULSE",
+          "center": [
+            57.54,
+            7.6
+          ],
+          "gpio": 7
+        }
+      ],
+      "modes": {
+        "open": "toggle",
+        "1-2": "hold",
+        "2-3": "pulse"
+      }
+    }
+  }
+}

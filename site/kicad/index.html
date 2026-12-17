@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Claude CAD · PCB editor</title>
+  <link rel="stylesheet" href="../fonts/fonts.css" />
+  <link rel="stylesheet" href="bench.css" />
+  <style>
+    html,
+    body,
+    #main-window {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    #main-window {
+      position: absolute;
+      inset: 0;
+    }
+    canvas {
+      border: none;
+      padding: 0;
+    }
+  </style>
+  <div id="main-window" data-wx-viewport></div>
+  <div id="window-container"></div>
+  <script>
+    var Module = {};
+  </script>
+  <script src="wx.js"></script>
+  <script src="wx-dom.js"></script>
+  <script src="bench.js"></script>
+  <script src="toolbar.js"></script>
+  <script src="bridge.js"></script>
+</html>

@@ -1,0 +1,1626 @@
+/* The separate KiCad frame keeps its Inter metrics for wx controls. */
+:root {
+  --ui: 'Anthropic Sans', 'Anthropic Sans Web', var(--ui-base);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 500;
+}
+button:disabled {
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+svg {
+  display: block;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.wrap {
+  width: min(1112px, 92%);
+  margin: auto;
+}
+.top,
+.brand,
+.quiet,
+.bar,
+.scope-title,
+.track,
+footer {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 68px;
+  gap: 18px;
+}
+.brand {
+  white-space: nowrap;
+  gap: 10px;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  font-weight: 650;
+}
+.crumb {
+  font: 14px var(--mono);
+  color: #57554e;
+}
+.slash {
+  font-size: 19px;
+  color: #dddad1;
+}
+#run {
+  margin-left: auto;
+  color: #766432;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#run:before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px #9991;
+}
+#run.on {
+  color: #47643a;
+}
+#run.on:before {
+  background: #648451;
+  box-shadow: 0 0 0 4px #24a56818;
+}
+#run.error {
+  color: #b13a12;
+}
+.quiet {
+  border: 1px solid #d6d2c8;
+  border-radius: 8px;
+  padding: 7px 13px;
+  box-shadow: 0 1px 2px #1822110a;
+  font-size: 13px;
+}
+.quiet:hover {
+  background: var(--wash);
+}
+h1 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  letter-spacing: -1px;
+  font-weight: 600;
+  margin: clamp(20px, 4vh, 38px) 0 22px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 1fr 33%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 2px 3px #24321906;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: var(--wash);
+  background-image: radial-gradient(#d6d2c8 0.85px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 35px 0 60px;
+}
+.hint {
+  position: absolute;
+  bottom: 22px;
+  color: #57554e;
+  font-size: 13px;
+  background: var(--wash);
+  padding: 3px 7px;
+}
+kbd {
+  background: var(--panel);
+  border: 1px solid #d6d2c8;
+  box-shadow: 0 1px #c9ccc6;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font: 12px var(--mono);
+  margin-left: 3px;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding: 27px 28px 28px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 540;
+  margin: 0;
+  letter-spacing: -0.18px;
+}
+#help {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+.scope-title,
+.track,
+footer {
+  justify-content: space-between;
+}
+.scope-title {
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.scope-title span,
+small,
+footer,
+#port {
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+#deviceOutputs {
+  margin-top: 10px;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  grid-column: 1/-1;
+}
+.track {
+  margin: 19px 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+small {
+  margin-left: 5px;
+}
+.track b {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  padding: 3px 6px;
+  background: var(--wash);
+  border-radius: 4px;
+}
+.buttonLevel.high,
+.jpSignals b.high {
+  color: #137350;
+  background: #e2f6e9;
+}
+.ledLevel.high {
+  color: #995500;
+  background: #fff1ce;
+}
+.track + canvas {
+  width: 100%;
+  height: 38px;
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+.terminal {
+  margin-top: 22px;
+  background: var(--charcoal);
+  color: #e7e5dd;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 3px #2432190b;
+}
+.bar {
+  padding: 0 20px;
+  height: 48px;
+  border-bottom: 1px solid #ffffff19;
+  gap: 22px;
+}
+.bar button,
+.bar a {
+  height: 100%;
+  color: #b8b6ad;
+  font-size: 13px;
+}
+.bar button:hover,
+.bar button[aria-pressed='true'] {
+  color: white;
+}
+.bar button[aria-pressed='true'] {
+  box-shadow: inset 0 -2px #d97757;
+}
+#port {
+  margin-left: auto;
+  color: #b8b6ad;
+}
+#logs {
+  height: clamp(132px, 18vh, 232px);
+  margin: 0;
+  padding: 13px 22px 16px;
+  overflow: auto;
+  font: 13px/1.8 var(--mono);
+  white-space: pre;
+  tab-size: 4;
+}
+#logs span {
+  color: #b8b6ad;
+  margin-right: 20px;
+}
+#logs .accent {
+  color: #f8cca7;
+}
+#logs .lit {
+  color: #ffd478;
+}
+
+footer {
+  margin: 16px 0 28px;
+  font-size: 11px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer a {
+  text-underline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1000px) {
+  .bench {
+    grid-template-columns: 1fr 312px;
+  }
+  aside {
+    padding: 22px 20px;
+  }
+}
+@media (max-width: 740px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .top {
+    height: 58px;
+    gap: 12px;
+  }
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stage {
+    padding: 34px 0 62px;
+  }
+  .hint {
+    bottom: 18px;
+  }
+  .track {
+    margin-top: 12px;
+  }
+  .scope-title {
+    padding-top: 15px;
+  }
+  #help {
+    margin-bottom: 15px;
+  }
+  .terminal {
+    margin-top: 14px;
+  }
+  .bar {
+    gap: 14px;
+    padding: 0 14px;
+  }
+  #port {
+    display: none;
+  }
+  #clear {
+    margin-left: auto;
+  }
+  footer {
+    font-size: 10px;
+  }
+  .crumb {
+    font-size: 12px;
+  }
+  .quiet {
+    padding: 6px 9px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  h1 {
+    margin: 18px 0 16px;
+  }
+}
+@media (max-width: 410px) {
+  .slash,
+  .crumb {
+    display: none;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+}
+/* Firmware workbench */
+.bar {
+  height: 54px;
+  padding-right: 12px;
+  gap: 21px;
+}
+#build {
+  margin-left: auto;
+  border-radius: 7px;
+  background: var(--clay);
+  color: #fff;
+  height: 33px;
+  padding: 0 14px 0 10px;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 5px;
+}
+#build:hover {
+  background: var(--accent);
+}
+#build:disabled {
+  opacity: 0.62;
+}
+#build svg {
+  width: 15px;
+  height: 15px;
+}
+#clear:not([hidden]) {
+  margin-left: auto;
+}
+#clear:not([hidden]) + #build {
+  margin-left: 0;
+}
+#sourceTab.dirty:after {
+  content: '';
+  display: block;
+  height: 6px;
+  width: 6px;
+  background: #eec572;
+  border-radius: 50%;
+}
+#editor,
+#logs {
+  height: clamp(243px, calc(100vh - 627px), 540px);
+}
+#editor {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+#editor button {
+  font: inherit;
+  color: inherit;
+}
+#notice,
+.statusbar {
+  display: flex;
+  align-items: center;
+}
+#notice {
+  padding: 8px 16px 8px 20px;
+  background: #3b3a36;
+  color: #f8cca7;
+  justify-content: space-between;
+  gap: 12px;
+  font: 12px/1.5 var(--mono);
+}
+#notice.bad {
+  background: #422b29;
+  color: #ffc6b9;
+}
+#notice.busy {
+  background: #3b3a36;
+  color: #e7e5dd;
+}
+#result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 110px;
+  overflow: auto;
+}
+#hideNotice {
+  align-self: flex-start;
+  font: 18px/1 sans-serif;
+  color: inherit;
+}
+.statusbar {
+  border-top: 1px solid #ffffff1c;
+  min-height: 37px;
+  padding: 0 20px;
+  gap: 18px;
+  font: 12px var(--ui);
+  color: #b8b6ad;
+}
+.statusbar a {
+  text-decoration: none;
+}
+.statusbar a:hover,
+.statusbar button:hover {
+  color: white;
+}
+.statusbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#change {
+  margin-right: auto;
+  font: 11px var(--mono);
+}
+@media (min-width: 741px) {
+  .top {
+    height: 58px;
+  }
+  h1 {
+    font-size: 27px;
+    margin: 19px 0 16px;
+  }
+  .stage {
+    padding: 26px 0 52px;
+  }
+  .hint {
+    bottom: 16px;
+  }
+
+  aside {
+    padding: 21px 24px 22px;
+  }
+  #help {
+    margin-bottom: 16px;
+  }
+  .scope-title {
+    padding-top: 15px;
+  }
+  .track {
+    margin-top: 13px;
+  }
+  .terminal {
+    margin-top: 16px;
+  }
+  .track + canvas {
+    height: 34px;
+  }
+  #editor,
+  #logs {
+    height: clamp(245px, calc(100vh - 627px), 540px);
+  }
+}
+@media (max-height: 820px) and (min-width: 741px) {
+  h1 {
+    margin: 12px 0;
+    font-size: 23px;
+  }
+
+  aside {
+    padding: 15px 20px;
+  }
+  .track {
+    margin: 9px 0 5px;
+  }
+  .scope-title {
+    padding-top: 12px;
+  }
+  #help {
+    margin-bottom: 12px;
+  }
+  .track + canvas {
+    height: 30px;
+  }
+  #editor,
+  #logs {
+    height: clamp(185px, calc(100vh - 564px), 290px);
+  }
+}
+@media (max-width: 740px) {
+  .bar {
+    gap: 14px;
+    padding: 0 11px;
+  }
+  #build {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .bar button {
+    font-size: 12px;
+  }
+  #editor,
+  #logs {
+    height: 290px;
+  }
+  #change {
+    font-size: 10px;
+  }
+  .statusbar {
+    padding: 0 12px;
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 500px) {
+  .bar button svg {
+    display: none;
+  }
+  .bar {
+    gap: 11px;
+  }
+  #notice {
+    padding: 7px 12px;
+  }
+}
+
+.jpTitle,
+.jpSignals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#connection {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.jpSignals {
+  margin: 14px 0 11px;
+  gap: 24px;
+}
+.jpSignals .track {
+  margin: 0;
+  flex: 1;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+#help {
+  font-size: 13px;
+  color: var(--ink);
+}
+.hint {
+  max-width: 96%;
+  text-align: center;
+}
+@media (max-width: 740px) {
+  .hint {
+    font-size: 12px;
+    line-height: 1.45;
+    bottom: 10px;
+  }
+  .jpSignals {
+    max-width: 340px;
+  }
+}
+
+/* The DOM targets are projected from the assembled board each time it moves. */
+.stage {
+  overflow: hidden;
+  min-width: 0;
+  display: block;
+  padding: 0;
+  min-height: clamp(330px, 44vh, 450px);
+}
+.device {
+  position: absolute;
+  inset: 0 0 39px;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+#pcb,
+.device > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #18281838) drop-shadow(0 9px 9px #15241836);
+}
+#pcb {
+  touch-action: none;
+  cursor: grab;
+}
+#pcb:active {
+  cursor: grabbing;
+}
+#loadingBoard {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 12px var(--mono);
+  color: #57554e;
+}
+.device:not([data-view='loading']) #loadingBoard,
+.device[data-view='loading'] :is(#jp1, .boardSwitch, .boardLamp),
+.device[data-view='render'] #pcb {
+  display: none;
+}
+#jp1 {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: stretch;
+}
+#jp1 button {
+  border-radius: 5px;
+  flex: 1;
+  touch-action: manipulation;
+}
+#jp1[data-position='left'] #jpLeft,
+#jp1[data-position='right'] #jpRight {
+  flex: 1.65;
+}
+#jp1 button:enabled:hover,
+#jp1 button:focus-visible {
+  background: #fff2;
+  outline: 2px solid #e5ffb7;
+  outline-offset: -2px;
+}
+.boardSwitch,
+.boardLamp {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.boardSwitch:enabled:hover,
+.boardSwitch:focus-visible {
+  outline: 2px solid #fff8be;
+  outline-offset: -2px;
+  box-shadow: 0 0 6px #ffcf6599;
+}
+.boardSwitch.down {
+  box-shadow: inset 0 0 8px #1c171458;
+}
+.boardLamp {
+  pointer-events: none;
+}
+.boardLamp.on {
+  background: radial-gradient(circle, #fffde4 12%, #fff489cc 50%, #ffba3333 74%);
+  box-shadow:
+    0 0 9px 4px #ffcf50aa,
+    0 0 26px 12px #ff9e0077;
+  mix-blend-mode: screen;
+}
+.viewTools {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px #1111;
+  border: 1px solid #d6d2c8;
+  background: #ffffffed;
+  overflow: hidden;
+  color: #57554e;
+}
+.viewTools button {
+  height: 31px;
+  width: 33px;
+}
+.viewTools button + button {
+  border-left: 1px solid var(--line);
+}
+.viewTools button:hover,
+.viewTools button[aria-pressed='true'] {
+  background: var(--light-clay);
+}
+#zoom[aria-pressed='true'] .plus {
+  display: none;
+}
+.device[data-view='render'] .boardSwitch.down {
+  background: radial-gradient(circle, #1118 32%, transparent 38%);
+}
+.device[data-view='render'] #jp1:not([data-position='open']):before {
+  content: '';
+  position: absolute;
+  width: 54%;
+  height: 54%;
+  left: 11%;
+  top: 23%;
+  background: linear-gradient(#91d5ff, #1672c3 36%, #1657a2);
+  border-radius: 3px;
+  box-shadow: 0 2px 2px #061832;
+  pointer-events: none;
+}
+.device[data-view='render'] #jp1[data-position='right']:before {
+  left: 35%;
+}
+.hint {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  bottom: 11px;
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  .stage {
+    min-height: 0;
+    height: calc(61vw + 84px);
+    max-height: 460px;
+  }
+  .device {
+    inset: 16px 0 42px;
+  }
+  .viewTools {
+    top: 7px;
+    left: 7px;
+  }
+  .hint {
+    font-size: 11px;
+    bottom: 8px;
+  }
+}
+@media (min-width: 610px) and (max-width: 960px) {
+  .bench {
+    grid-template-columns: 100%;
+  }
+  .stage {
+    height: clamp(342px, 47vh, 420px);
+    min-height: 0;
+  }
+  .device {
+    inset: 0 0 35px;
+  }
+  .hint {
+    bottom: 8px;
+  }
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1.14fr 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 20px;
+    row-gap: 7px;
+    padding: 16px 20px;
+  }
+  .jpTitle {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .jpSignals {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    gap: 12px;
+  }
+  .jpSignals .track {
+    font-size: 11px;
+  }
+  #help {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    font-size: 12px;
+  }
+  .scope-title {
+    grid-column: 2/4;
+    grid-row: 1;
+    padding: 0;
+    border: 0;
+  }
+  aside > .track {
+    margin: 0;
+    grid-row: 2;
+  }
+  aside > .track + canvas {
+    grid-row: 3;
+    height: 28px;
+    min-width: 0;
+  }
+  aside > .track,
+  aside > .track small {
+    font-size: 11px;
+  }
+  aside > .track small {
+    margin-left: 2px;
+  }
+  h2 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 609px) {
+  .device {
+    inset: 24px 0 40px;
+  }
+}
+
+.boardTitle,
+.wiringHead,
+.wiringActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#wiring {
+  background: var(--panel);
+  white-space: nowrap;
+}
+#wiring:hover {
+  background: var(--light-clay);
+}
+#connections {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: 0 15px 60px #2b241927;
+  border-radius: 16px;
+  width: min(550px, 94vw);
+  padding: 22px 24px;
+}
+#connections::backdrop {
+  background: #231d1845;
+  backdrop-filter: blur(3px);
+}
+#wiringTitle {
+  font-size: 20px;
+}
+#closeWiring {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 22px;
+  background: var(--wash);
+}
+#connections p {
+  line-height: 1.55;
+  font-size: 13px;
+  color: #57554e;
+}
+#connections .boardFile {
+  margin: 4px 0 18px;
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+#connections table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+}
+#connections th {
+  font-weight: 500;
+  background: var(--wash);
+}
+#connections tr {
+  border-bottom: 1px solid var(--line);
+}
+#connections td,
+#connections th {
+  padding: 12px 8px;
+}
+#connections td {
+  font: 12px var(--mono);
+}
+#connections td:nth-child(2) {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#connections td:last-child {
+  white-space: nowrap;
+  color: #126449;
+  font-weight: 600;
+}
+#connections .wiringInfo {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#connections #boardFeedback {
+  color: #a7351b;
+}
+.wiringActions {
+  margin-top: 17px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.wiringActions a {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--accent);
+}
+#loadBoard {
+  background: var(--charcoal);
+  color: #fff;
+  border-color: var(--charcoal);
+}
+@media (max-width: 520px) {
+  .boardTitle h1 {
+    font-size: 21px;
+  }
+  #wiring {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  #wiring svg {
+    display: none;
+  }
+  #connections {
+    padding: 16px;
+  }
+  #connections td,
+  #connections th {
+    padding: 10px 4px;
+    font-size: 11px;
+  }
+}
+
+/* The editor keeps its own viewport and native keyboard shortcuts. */
+.views {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--wash);
+}
+.views button {
+  border-radius: 6px;
+  padding: 6px 13px;
+  color: #57554e;
+  font-size: 13px;
+}
+.views button[aria-pressed='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #10291724;
+  font-weight: 600;
+}
+.views button:enabled:hover {
+  color: var(--ink);
+}
+.pcbActions,
+.editing main,
+.editing #run,
+.editing #reset {
+  display: none;
+}
+body.editing {
+  overflow: hidden;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.editing header {
+  flex: none;
+}
+.editing .top {
+  width: calc(100% - 32px);
+}
+.editing .pcbActions {
+  display: flex;
+  margin-left: auto;
+  gap: 8px;
+  align-items: center;
+}
+#pcbName {
+  font: 12px var(--mono);
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 24vw;
+  margin-right: 10px;
+}
+.pcbActions .quiet {
+  height: 33px;
+  padding: 0 9px;
+}
+.pcbActions button:disabled {
+  opacity: 0.55;
+}
+#pcbWorkspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+#pcbFrame,
+#pcbFrame iframe,
+#pcbLoading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#pcbLoading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  text-align: center;
+  padding: 24px;
+}
+#pcbDetails {
+  max-width: 450px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #dddad1;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+.failed .spinner {
+  display: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#pcbMessage {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--charcoal);
+  color: white;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 9px;
+  box-shadow: 0 3px 14px #0003;
+  display: flex;
+  gap: 14px;
+  max-width: 95%;
+  width: max-content;
+}
+#pcbMessage button {
+  font-size: 20px;
+  line-height: 1;
+}
+#pcbMessage.error {
+  background: #803321;
+}
+@media (max-width: 940px) {
+  .editing #pcbName,
+  .editing .slash,
+  .editing .crumb {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .top .slash,
+  .top .crumb {
+    display: none;
+  }
+  .top {
+    gap: 10px;
+  }
+  .views button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 575px) {
+  .top,
+  .editing .top {
+    width: 96%;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .quiet,
+  #run,
+  .views button {
+    font-size: 11px;
+  }
+  .editing .brand,
+  #reset svg {
+    display: none;
+  }
+  .pcbActions .quiet {
+    padding: 0 7px;
+  }
+  .editing .pcbActions {
+    gap: 4px;
+  }
+}
+
+#notice.warn {
+  background: #483922;
+  color: #ffdc9c;
+}
+
+.device.back :is(#jp1, .boardSwitch, .boardLamp),
+.device.back ~ .hint #jumperHint {
+  display: none;
+}
+.device.back ~ .hint:has(#jumperHint)::after {
+  content: 'Back of board · Flip to use the controls.';
+}
+#connections #boardFeedback.reading {
+  color: var(--muted);
+}
+
+/* Workspace typography and accent hierarchy */
+.brand {
+  font-family: var(--serif);
+  font-weight: 530;
+  letter-spacing: -0.035em;
+}
+.brand svg {
+  width: 29px;
+  height: 29px;
+}
+.crumb {
+  font-size: 12px;
+  font-weight: 450;
+}
+.boardTitle h1,
+#wiringTitle {
+  font-family: var(--serif);
+  font-weight: 380;
+  letter-spacing: -0.032em;
+  line-height: 1.16;
+}
+@media (min-width: 741px) {
+  .boardTitle h1 {
+    font-size: clamp(27px, 3.65vh, 34px);
+  }
+  .brand {
+    font-size: 23px;
+  }
+}
+.views {
+  border-color: #e8e5dd;
+  background: #eeece5;
+}
+.views button {
+  white-space: nowrap;
+  letter-spacing: -0.18px;
+}
+.views button[aria-pressed='true'] {
+  background: #fffefa;
+  box-shadow:
+    0 1px 3px #36281321,
+    inset 0 0 0 1px #00000005;
+}
+.views button:enabled:hover:not([aria-pressed='true']) {
+  background: #ffffff68;
+}
+.quiet {
+  letter-spacing: -0.15px;
+}
+.quiet:hover {
+  border-color: #c8c3b8;
+}
+#build {
+  background: #b75333;
+  border-color: #b75333;
+  font-weight: 550;
+  color: #fff;
+}
+#build:hover {
+  background: #a54829;
+}
+#build {
+  padding: 0 14px 0 11px;
+  border: 1px solid #f6bc9f50;
+}
+#logs .lit {
+  color: #edb18b;
+}
+#jp1 button:enabled:hover,
+#jp1 button:focus-visible {
+  outline-color: #ffcea3;
+}
+#connection,
+small {
+  font-size: 11px;
+}
+.buttonLevel.high,
+.jpSignals b.high {
+  color: #436134;
+  background: #e9f0de;
+}
+.ledLevel.high {
+  color: #9c4428;
+  background: #fbe9dc;
+}
+#pcbLoading strong {
+  font: 420 24px var(--serif);
+  letter-spacing: -0.7px;
+}
+#pcbName {
+  font-size: 11px;
+}
+#pcbDetails {
+  font: 12px var(--mono);
+}
+@media (min-width: 1021px) and (max-width: 1140px) {
+  .editing .top {
+    gap: 12px;
+  }
+  .editing #pcbName {
+    display: none;
+  }
+}
+
+.schActions,
+.schematic .pcbActions {
+  display: none;
+}
+.schematic .schActions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 8px;
+}
+#schName {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-right: 8px;
+}
+#schWorkspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+#schFrame,
+#schFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#schFrame iframe {
+  background: var(--paper);
+}
+#pcbBanner,
+#schBanner,
+#schStatus {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: var(--charcoal);
+  color: #fff;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  pointer-events: none;
+}
+#syncDialog {
+  max-width: min(440px, 90vw);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+#syncDialog::backdrop {
+  background: #18171477;
+}
+#syncDetails {
+  white-space: pre-line;
+  max-height: 54vh;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#syncDialog .aiButtons {
+  justify-content: flex-end;
+}
+#syncApply {
+  background: var(--accent);
+  color: white;
+}
+.chatOpen #schName {
+  display: none;
+}
+@media (max-width: 1120px) {
+  #schName,
+  .chatOpen .top .crumb,
+  .chatOpen .top .slash {
+    display: none;
+  }
+}
+@media (max-width: 990px) {
+  .schematic .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 0;
+    gap: 6px;
+  }
+  .schematic .top .brand {
+    display: none;
+  }
+}
+
+.partInput {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.partInput:active {
+  cursor: grabbing;
+}
+.partInput:enabled:hover,
+.partInput:focus-visible {
+  outline: 2px solid #ffcea3;
+}
+.device.back .partInput {
+  display: none;
+}
+.inputPanel {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+.inputPanel .track {
+  margin: 0 0 8px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.inputActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inputActions button {
+  flex: 1;
+  border-radius: 7px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font-size: 20px;
+  height: 33px;
+  touch-action: none;
+}
+.inputActions button[data-action='click'] {
+  font-size: 13px;
+  flex: 1.4;
+}
+.inputActions button:hover {
+  background: var(--paper);
+}
+.inputActions button:active {
+  background: var(--line);
+}
+.contactSignals {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.contactSignals > span {
+  display: grid;
+  grid-template-columns: 12ch minmax(40px, 1fr) 5ch;
+  align-items: center;
+  gap: 7px;
+}
+.contactSignals > span > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.contactSignals canvas {
+  display: block;
+  width: 100%;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.contactSignals b {
+  color: #b44a28;
+  text-align: right;
+  font-weight: 500;
+}
+.contactSignals b.high {
+  color: #436134;
+}
+
+.programSource {
+  font: 12px var(--ui);
+  color: var(--muted);
+  margin-top: 10px;
+  min-width: 0;
+}
+.programSource summary {
+  cursor: pointer;
+}
+.programSource pre {
+  font: 11px/1.5 var(--mono);
+  max-height: 230px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 6px;
+}
+.inputPanel .programState {
+  flex-wrap: wrap;
+}
+.eventCaption {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.inputPanel .programScreen {
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 6px 0;
+}
+
+#programs {
+  margin-left: auto;
+  background: var(--panel);
+  white-space: nowrap;
+}
+#programs:hover {
+  background: var(--light-clay);
+}
+#programDialog {
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-sizing: border-box;
+  padding: 22px;
+  width: min(1020px, 94vw);
+  max-height: 90vh;
+}
+#programDialog::backdrop {
+  background: #24231e61;
+}
+#programTitle {
+  font-size: 21px;
+}
+#programParts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+}
+#programParts button {
+  font: 500 12px var(--mono);
+  background: var(--wash);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+#programParts button[aria-pressed='true'],
+#regenerate {
+  background: var(--accent);
+  color: white;
+}
+#programPins,
+#programDialog small {
+  color: var(--muted);
+  font-size: 13px;
+  margin-right: auto;
+  line-height: 1.5;
+}
+#programDialog pre {
+  overflow: auto;
+  max-height: 45vh;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #252422;
+  color: #faf9f5;
+  border-radius: 9px;
+  padding: 16px;
+  font: 12px/1.55 var(--mono);
+}
+#programDialog small {
+  font-family: var(--ui);
+}
+.programGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(215px, 1fr);
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+.programGrid h3 {
+  font-size: 13px;
+  font-weight: 550;
+  margin: 0 0 6px;
+}
+#programDialog pre {
+  box-sizing: border-box;
+  height: 43vh;
+  margin: 0;
+  font-variant-ligatures: none;
+}
+#programDialog #programState {
+  background: var(--wash);
+  color: var(--ink);
+}
+#programActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#programActions button:active {
+  background: var(--wash);
+}
+@media (max-width: 720px) {
+  .programGrid {
+    grid-template-columns: 100%;
+  }
+  #programDialog pre {
+    height: 28vh;
+  }
+  #programDialog #programState {
+    height: 18vh;
+  }
+}
+.inputActions button:not([data-action='cw'], [data-action='ccw']) {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .boardTitle {
+    flex-wrap: wrap;
+  }
+  .boardTitle h1 {
+    width: 100%;
+  }
+  #programs {
+    margin-left: 0;
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+}

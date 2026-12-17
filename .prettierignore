@@ -1,0 +1,23 @@
+# Local builds, exports and generated project data
+.local/
+dist/
+output/
+tmp/
+boards/
+firmware/
+runtime/
+site/model/
+site/datasheets/
+tools/fixtures/
+
+# Bundled dependencies and KiCad engine files pinned by engine.sha256
+# The ESP32 worker includes local GPIO scheduling changes.
+site/engine/experiments.mjs
+site/engine/jit.mjs
+site/engine/pacing.mjs
+site/monaco/
+site/vendor/
+site/compiler/wasi/
+site/kicad/kicad_editor.js
+site/kicad/wx.js
+site/kicad/wx-dom.js

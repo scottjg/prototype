@@ -1,0 +1,58 @@
+{
+  "materials": {
+    "mat_14": "#989d9e",
+    "mat_6": "#e0ac4d",
+    "mat_15": "#e0ac4d"
+  },
+  "footprints": {
+    "Resistor_SMD:R_0603_1608Metric": {
+      "node": "R7"
+    },
+    "Package_TO_SOT_SMD:SOT-23-6": {
+      "node": "D2"
+    },
+    "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal": {
+      "node": "J1"
+    },
+    "Button_Switch_SMD:SW_SPST_B3U-1000P": {
+      "node": "SW2"
+    },
+    "Capacitor_SMD:C_0805_2012Metric": {
+      "node": "C2"
+    },
+    "LED_THT:LED_D5.0mm": {
+      "node": "D1",
+      "lensFaces": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "faceCount": 16,
+      "channel": "LED"
+    },
+    "Package_TO_SOT_SMD:SOT-23-5": {
+      "node": "U2"
+    },
+    "Capacitor_SMD:C_0603_1608Metric": {
+      "node": "C5"
+    },
+    "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical": {
+      "node": "JP1"
+    },
+    "RF_Module:ESP32-S3-WROOM-1": {
+      "node": "U1"
+    },
+    "Button_Switch_THT:SW_PUSH_6mm": {
+      "node": "SW1",
+      "plungerFaces": [
+        12,
+        24,
+        40
+      ],
+      "faceCount": 105
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "inputs": [
+    "1",
+    "2"
+  ],
+  "outputs": [],
+  "events": [],
+  "script": "// Amber 5mm THT LED: pad 1 = cathode (K, GND), pad 2 = anode (A, LED_A)\nstate.anode = null;\nstate.cathode = null;\nstate.lit = false;\nfunction refresh() {\n  state.anode = read('2');\n  state.cathode = read('1');\n  // Forward biased only when anode is actively high and cathode actively low\n  state.lit = state.anode === 1 && state.cathode === 0;\n  emit('LED', state.lit);\n}\nonChange('2', refresh);\nonChange('1', refresh);\nrefresh();"
+}

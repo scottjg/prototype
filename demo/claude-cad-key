@@ -1,0 +1,26 @@
+#!/bin/bash
+# Install as a root-only command. Credentials stay off the command line.
+set -euo pipefail
+umask 077
+install -d -m 0700 /etc/claude-cad
+cd /etc/claude-cad
+case "${1:-}" in
+  --disable) key='' ;;
+  '')
+    printf 'Use a dedicated Anthropic workspace with a monthly spend limit.\n'
+    read -r -s -p 'Anthropic API key (hidden): ' key
+    printf '\n'
+    if [[ ! "$key" =~ ^sk-ant-[a-zA-Z0-9_-]{12,}$ ]]; then
+      printf 'Invalid key format. Settings were left unchanged.\n' >&2
+      exit 1
+    fi
+    ;;
+  *) printf 'Usage: claude-cad-key [--disable]\n' >&2; exit 1 ;;
+esac
+temp=$(mktemp .demo.env.XXXXXXXX)
+printf 'ANTHROPIC_API_KEY=%s\n' "$key" > "$temp"
+unset key
+mv -f "$temp" demo.env
+systemctl restart claude-cad
+curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:6096/health
+printf '\n'

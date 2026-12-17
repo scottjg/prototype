@@ -1,0 +1,37 @@
+@font-face {
+  font-family: Inter;
+  src: url('inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('source-serif-4.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --paper: #faf9f5;
+  --panel: #fffefa;
+  --wash: #f1efe8;
+  --rule: #e1ded5;
+  --charcoal: #252522;
+  --clay: #c15f3c;
+  --accent: #ad4e2d;
+  --light-clay: #f6e5d9;
+  --ui-base: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ui: var(--ui-base);
+  --serif: 'Anthropic Serif', 'Anthropic Serif Web', 'Source Serif 4', Georgia, serif;
+  --mono:
+    'Anthropic Mono', 'Anthropic Mono Web', 'JetBrains Mono', ui-monospace, 'SFMono-Regular',
+    Consolas, monospace;
+  --ink: #242421;
+  --muted: #706e66;
+  --line: var(--rule);
+}

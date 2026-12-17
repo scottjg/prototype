@@ -1,0 +1,181 @@
+/* wx positions its controls in pixels. Keep the native boxes and event targets. */
+:root {
+  color: var(--ink);
+  font: 12px var(--ui);
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--clay);
+}
+.wx-dom-control,
+.wx-menu-popup,
+.wx-tab-strip button,
+#wx-tooltip {
+  font-family: var(--ui) !important;
+  font-size: 12px !important;
+  letter-spacing: -0.12px;
+}
+.wx-dom-control:not(:disabled) {
+  color: #373631;
+}
+select.wx-dom-control,
+input.wx-dom-control,
+textarea.wx-dom-control {
+  background: var(--panel) !important;
+  border: 1px solid #d7d4ca !important;
+  border-radius: 6px;
+  box-shadow: 0 1px 1px #35200c05;
+  outline-offset: -1px;
+  outline-color: var(--clay);
+}
+select.wx-dom-control {
+  font-size: 11.5px !important;
+  padding-inline: 4px 0 !important;
+  cursor: pointer;
+}
+select.wx-dom-control:hover {
+  border-color: #b1ab9e !important;
+}
+label.wx-dom-control,
+.wx-label {
+  cursor: pointer;
+}
+.wx-label {
+  font-size: 11.5px;
+  line-height: 1.05;
+}
+.wx-dom-control input:is([type='checkbox'], [type='radio']) {
+  accent-color: #b65a39;
+  cursor: pointer;
+}
+span.wx-dom-control {
+  font-size: 11.5px !important;
+  font-weight: 460 !important;
+}
+[data-wx-menu-bar] {
+  background: #f4f2ec !important;
+  padding-left: 5px !important;
+}
+.wx-menu-title {
+  padding: 5px 10px !important;
+  height: auto;
+  font: 500 12px/15px var(--ui) !important;
+  color: #433f39;
+  cursor: default;
+  border-radius: 4px;
+}
+.wx-menu-title:hover {
+  background: #e8e5dc !important;
+}
+.wx-menu-popup {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 9px;
+  box-shadow:
+    0 8px 30px #20181022,
+    0 1px 5px #17120c12 !important;
+  padding: 4px !important;
+  max-height: 96vh;
+  overflow: auto;
+}
+.wx-menu-popup > div:not([style*='border-top']) {
+  padding: 5px 14px 5px 4px !important;
+  border-radius: 5px;
+  line-height: 1.28;
+  tab-size: 4;
+}
+.wx-menu-popup > div[style*='border-top'] {
+  border-color: var(--rule) !important;
+  margin: 4px 6px !important;
+}
+.wx-menu-popup > div[style*='background'] {
+  background: var(--light-clay) !important;
+  color: #88391f !important;
+}
+.wx-tab-strip {
+  background: var(--paper) !important;
+  border-bottom-color: #dcd8ce !important;
+}
+.wx-tab-strip button[role='tab'] {
+  color: var(--muted) !important;
+  cursor: pointer !important;
+  flex: 1 !important;
+  border: none !important;
+  margin: 0 !important;
+  background: transparent !important;
+  height: auto;
+  padding: 4px !important;
+  top: 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+.wx-tab-strip button:hover {
+  color: var(--ink) !important;
+}
+.wx-tab-strip button[aria-selected='true'] {
+  color: var(--accent) !important;
+  font-weight: 620 !important;
+  box-shadow: inset 0 -2px var(--clay);
+}
+[data-wx-scrollbar] {
+  background: var(--paper) !important;
+}
+.wx-sb-thumb {
+  border: none !important;
+  background: #d3d0c6 !important;
+  box-shadow: inset 0 0 0 4px var(--paper);
+  border-radius: 9px;
+}
+.wx-sb-thumb:hover {
+  background: #bcb7ac !important;
+}
+#wx-tooltip {
+  background: var(--charcoal) !important;
+  color: #fffefa !important;
+  border: 0 !important;
+  border-radius: 6px;
+  padding: 6px 9px !important;
+  line-height: 1.45;
+}
+#bench-captions {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.bench-caption {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--wash);
+  color: #65625b;
+  font: 600 10px/20px var(--ui);
+  text-transform: uppercase;
+  letter-spacing: 0.85px;
+  padding-inline: 9px;
+  height: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 770px) and (max-width: 979px) {
+  :root {
+    --end-space: 8px;
+  }
+  [data-bench-tool='zoom'] {
+    left: calc(100% - var(--end-space) - 90px) !important;
+    width: 90px !important;
+  }
+  [data-bench-tool='grid'] {
+    width: min(173px, calc(100% - var(--end-space) - 678px)) !important;
+    text-overflow: ellipsis;
+  }
+  [data-bench-tool='locks'] {
+    left: calc(100% - 103px) !important;
+    width: 101px !important;
+    background: var(--paper);
+  }
+}
+@media (min-width: 876px) and (max-width: 979px) {
+  :root {
+    --end-space: 109px;
+  }
+}

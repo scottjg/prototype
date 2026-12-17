@@ -1,0 +1,131 @@
+{
+  "footprint": {
+    "name": "PEC11R_4215F_S0024",
+    "prefix": "SW",
+    "page": 2,
+    "evidence": "PEC11R-4xxxF-Sxxxx, page 2 bottom. Rear-facing pins, shaft normal to PCB. Top view = front view, +Y down. Body 12.5x13.4; height ~21.5 (6.5 body + L=15 shaft). Tabs 13.2 apart at x=+/-6.6, y=0. Switch 1,2 at 5.0 span, y=-7.0, 1 left. A,C,B 2.5 pitch at y=+7.5, A left. Pin holes 1.0 drill. ASSUMED: 1.8 mm round pads; 2.6x1.8 slots approximated as 2.6 mm unnumbered round NPTH (simulation approximation); row offsets taken from tab centerline; 0.25 mm courtyard margin. Verify before fabrication.",
+    "body_mm": [
+      12.5,
+      13.4,
+      21.5
+    ],
+    "courtyard_mm": [
+      -8.2,
+      -8.2,
+      8.2,
+      8.7
+    ],
+    "pads": [
+      {
+        "number": "A",
+        "at_mm": [
+          -2.5,
+          7.5
+        ],
+        "size_mm": [
+          1.8,
+          1.8
+        ],
+        "shape": "circle",
+        "drill_mm": 1
+      },
+      {
+        "number": "C",
+        "at_mm": [
+          0,
+          7.5
+        ],
+        "size_mm": [
+          1.8,
+          1.8
+        ],
+        "shape": "circle",
+        "drill_mm": 1
+      },
+      {
+        "number": "B",
+        "at_mm": [
+          2.5,
+          7.5
+        ],
+        "size_mm": [
+          1.8,
+          1.8
+        ],
+        "shape": "circle",
+        "drill_mm": 1
+      },
+      {
+        "number": "1",
+        "at_mm": [
+          -2.5,
+          -7
+        ],
+        "size_mm": [
+          1.8,
+          1.8
+        ],
+        "shape": "circle",
+        "drill_mm": 1
+      },
+      {
+        "number": "2",
+        "at_mm": [
+          2.5,
+          -7
+        ],
+        "size_mm": [
+          1.8,
+          1.8
+        ],
+        "shape": "circle",
+        "drill_mm": 1
+      },
+      {
+        "number": "",
+        "at_mm": [
+          -6.6,
+          0
+        ],
+        "size_mm": [
+          2.6,
+          2.6
+        ],
+        "shape": "circle",
+        "drill_mm": 2.6
+      },
+      {
+        "number": "",
+        "at_mm": [
+          6.6,
+          0
+        ],
+        "size_mm": [
+          2.6,
+          2.6
+        ],
+        "shape": "circle",
+        "drill_mm": 2.6
+      }
+    ]
+  },
+  "model": "box('housing',[0,0,1.5],[12.5,13.4,3],'#2a2a2e');\nbox('frame',[0,0,4.6],[12.3,13.2,3.2],'#9aa0a6');\ndisc('bushing',0,0,3.5,6.2,5,'#b8bcc0');\ndisc('shaft',0,0,3,11.2,10.2,'#d4d7da');\nbox('indicator',[0,-1.5,21.45],[0.8,2.8,0.1],'#ff5a1f');\nfor (const p of pads) { if (p.number) box('lead_'+p.number,[p.x,p.y,0.4],[0.8,0.8,0.8],'#c9a227'); }\nbox('tab_L',[-6.6,0,0.5],[0.6,1.6,1],'#9aa0a6');\nbox('tab_R',[6.6,0,0.5],[0.6,1.6,1],'#9aa0a6');",
+  "schematic": "removePart(\"JP1\");\nconst r = board.footprint.ref;\naddPart(r, {\"A\":\"A\",\"C\":\"C\",\"B\":\"B\",\"1\":\"SW_1\",\"2\":\"SW_2\"});\nconnect(\"ENC_A\", r+\".A\", \"U1.4\");\nconnect(\"ENC_B\", r+\".B\", \"U1.8\");\nconnect(\"ENC_SW\", r+\".1\", \"U1.9\");\nconnect(\"GND\", r+\".C\", r+\".2\");",
+  "program": {
+    "inputs": [
+      "C",
+      "2"
+    ],
+    "outputs": [
+      "A",
+      "B",
+      "1"
+    ],
+    "events": [
+      "cw",
+      "ccw",
+      "click"
+    ],
+    "script": "const STEPS = 24, STEP_US = 50000, HOLD_US = 120000;\nstate.position = 0;      // detents, cw positive\nstate.angle = 0;         // degrees\nstate.a = 1; state.b = 1; state.pressed = false;\nstate.queue = []; state.busy = false;\nfunction contact(closed, common){ return (closed && common === 0) ? 0 : 1; }\nfunction refresh(){\n  const c = read('C'), g = read('2');\n  drive('A', contact(state.a === 0, c));\n  drive('B', contact(state.b === 0, c));\n  drive('1', contact(state.pressed, g));\n}\nfunction pose(){\n  state.angle = ((state.position % STEPS) + STEPS) % STEPS * (360 / STEPS);\n  setTransform('shaft', [0,0,0], -state.angle);\n  setTransform('indicator', [0,0,0], -state.angle);\n}\n// one detent = full quadrature cycle (24 pulses / 24 detents)\nconst SEQ_CW  = [[0,1],[0,0],[1,0],[1,1]]; // A falls before B\nconst SEQ_CCW = [[1,0],[0,0],[0,1],[1,1]]; // B falls before A\nfunction runNext(){\n  if (state.busy || state.queue.length === 0) return;\n  state.busy = true;\n  const dir = state.queue.shift();\n  const seq = dir > 0 ? SEQ_CW : SEQ_CCW;\n  let i = 0;\n  function step(){\n    state.a = seq[i][0]; state.b = seq[i][1]; refresh();\n    i++;\n    if (i < seq.length) { after(STEP_US, step); }\n    else {\n      state.position += dir; pose();\n      after(STEP_US, () => { state.busy = false; runNext(); });\n    }\n  }\n  after(STEP_US, step);\n}\nonInteraction('cw', () => { state.queue.push(1); runNext(); });\nonInteraction('ccw', () => { state.queue.push(-1); runNext(); });\nonInteraction('click', () => {\n  if (state.pressed) return;\n  state.pressed = true; refresh();\n  after(HOLD_US, () => { state.pressed = false; refresh(); });\n});\nonChange('C', refresh);\nonChange('2', refresh);\npose(); refresh();"
+  }
+}

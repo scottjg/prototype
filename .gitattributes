@@ -1,0 +1,15 @@
+* text=auto
+*.wasm binary
+*.bin binary
+*.elf binary
+*.glb binary
+*.pdf binary
+*.gz binary
+*.woff2 binary
+*.ttf binary
+*.kicad_pcb -text
+*.kicad_sch -text
+site/kicad/kicad_editor.js -text
+site/kicad/wx*.js -text
+*.sh text eol=lf
+*.command text eol=lf

@@ -1,0 +1,17 @@
+{
+  "defaultModel": "claude-opus-5-5",
+  "defaultEffort": "medium",
+  "models": {
+    "claude-opus-5-5": "Opus 5.5",
+    "claude-sonnet-5-5": "Sonnet 5.5",
+    "claude-haiku-5-5": "Haiku 5.5",
+    "claude-fable-5-2": "Fable 5.2"
+  },
+  "efforts": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "xhigh": "Extra high",
+    "max": "Max"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "claude-cad",
+  "private": true,
+  "type": "module",
+  "description": "Claude CAD — an ESP32-S3 PCB, firmware and enclosure workspace",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 server.py",
+    "start:subscription": "python3 server.py --subscription",
+    "build": "node tools/build-pages.mjs",
+    "build:demo": "node tools/build-pages.mjs --demo",
+    "test:demo": "node --test tools/test-demo-proxy.mjs && npm run build:demo && node tools/test-demo-ui.mjs && node tools/test-walkthrough.mjs && node tools/test-approval.mjs && node tools/test-demo-pair.mjs",
+    "preview": "npm run build && node tools/preview-pages.mjs",
+    "test": "node --test tools/test-assistant.mjs && node tools/test-wiring.mjs && node tools/test-interactions.mjs && node tools/test-peripheral.mjs && npm run test:pages",
+    "test:pages": "npm run build && node tools/test-pages.mjs",
+    "deploy": "npm run build && gh-pages -d dist -b gh-pages --nojekyll",
+    "deploy:fallback": "node tools/build-pages.mjs --fallback && gh-pages -d dist -b gh-pages --nojekyll",
+    "format": "prettier --write \"{site,demo,tools}/**/*.{js,mjs,cjs,css,html}\"",
+    "format:check": "prettier --check \"{site,demo,tools}/**/*.{js,mjs,cjs,css,html}\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gh-pages": "^6.3.0",
+    "playwright": "^1.55.1",
+    "prettier": "3.6.2"
+  }
+}

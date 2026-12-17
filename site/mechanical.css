@@ -1,0 +1,533 @@
+body.designing main,
+.designing #reset,
+.designing #run {
+  display: none;
+}
+.designing .views {
+  margin-right: auto;
+}
+#mechanical {
+  padding-bottom: 24px;
+}
+#mechanical .boardTitle {
+  justify-content: flex-start;
+  gap: 16px;
+}
+#caseSource {
+  color: var(--muted);
+  font: 12px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caseExport {
+  margin-left: auto;
+  position: relative;
+}
+#caseExport {
+  color: white;
+  background: var(--charcoal);
+  white-space: nowrap;
+  border-color: var(--charcoal);
+  padding: 8px 12px;
+}
+#caseExport:hover {
+  background: #3b3a36;
+}
+#caseExport:disabled {
+  opacity: 0.55;
+}
+#caseExport svg:last-child {
+  width: 14px;
+}
+#caseFiles {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 176px;
+  z-index: 4;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px #2b241920;
+  background: var(--panel);
+  padding: 5px;
+  border-radius: 10px;
+}
+#caseFiles button {
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+#caseFiles button:after {
+  content: '.stl';
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+#caseFiles button:hover {
+  background: #edf4ec;
+}
+.caseLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  min-height: clamp(540px, calc(100dvh - 148px), 850px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 1px 3px #24321906;
+}
+.caseStage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.caseViewport {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  background-color: var(--wash);
+  background-image: radial-gradient(#d6d2c8 0.75px, transparent 1px);
+  background-size: 17px 17px;
+}
+#caseCanvas,
+#caseLoading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#caseCanvas {
+  cursor: grab;
+  touch-action: none;
+}
+#caseCanvas:active {
+  cursor: grabbing;
+}
+#caseLoading {
+  display: grid;
+  place-items: center;
+  color: #57554e;
+  font-size: 13px;
+}
+.caseBar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.caseBar > div {
+  pointer-events: auto;
+  border-radius: 9px;
+  border: 1px solid #d6d2c8;
+  background: #fffffff7;
+  box-shadow: 0 2px 3px #2036290c;
+  display: flex;
+  align-items: center;
+}
+#caseModes {
+  padding: 3px;
+}
+#caseModes button {
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  color: #625e56;
+}
+#caseModes button[aria-pressed='true'] {
+  background: var(--charcoal);
+  color: white;
+  font-weight: 550;
+}
+#caseModes button:not([aria-pressed='true']):hover,
+.caseCamera button:hover {
+  background: #edf4ec;
+}
+.caseCamera {
+  overflow: hidden;
+}
+.caseCamera button {
+  color: #57554e;
+  width: 33px;
+  height: 100%;
+}
+.caseCamera button + button {
+  border-left: 1px solid var(--rule);
+}
+.caseHint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: #57554e;
+  background: #f1efe8ec;
+  border-radius: 4px;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+.caseFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  font: 12px var(--mono);
+  color: #57554e;
+}
+#caseCheck {
+  font: 500 12px var(--ui);
+  display: flex;
+  align-items: center;
+  color: #236346;
+  gap: 7px;
+}
+#caseCheck:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #3d9966;
+  border-radius: 50%;
+}
+#caseCheck.warn {
+  color: #995110;
+}
+#caseCheck.warn:before {
+  background: #e59625;
+}
+.casePanel {
+  border-left: 1px solid var(--line);
+  padding: 24px 22px;
+  font-size: 13px;
+}
+.caseHeading,
+.caseInputs label,
+.caseLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#caseDefaults {
+  font-size: 12px;
+  color: var(--accent);
+}
+#caseDefaults:hover {
+  text-decoration: underline;
+}
+.caseInputs {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+.caseInputs label span {
+  background: var(--wash);
+  border: 1px solid #dde1da;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 7px;
+  gap: 5px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.caseInputs label span:focus-within {
+  outline: 2px solid #3a7759;
+}
+.caseInputs input {
+  background: none;
+  font: 13px var(--mono);
+  width: 51px;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  padding: 8px 0;
+}
+.caseInputs input:invalid {
+  color: #aa4920;
+}
+#caseColors {
+  display: flex;
+  gap: 10px;
+  margin-right: 3px;
+}
+#caseColors button {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #0001;
+}
+#caseColors button[aria-pressed='true'] {
+  outline: 1.5px solid var(--charcoal);
+  outline-offset: 2px;
+}
+.caseSection {
+  margin-top: 22px;
+  padding-top: 21px;
+  border-top: 1px solid var(--rule);
+}
+.caseLine strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.caseSection .caseLine:not(:first-child) {
+  margin-top: 14px;
+}
+.caseLine input {
+  appearance: none;
+  margin: 0;
+  border-radius: 15px;
+  background: #dddad1;
+  cursor: pointer;
+  width: 32px;
+  height: 19px;
+  padding: 3px;
+}
+.caseLine input:checked {
+  background: #b05131;
+}
+.caseLine input:before {
+  content: '';
+  display: block;
+  background: var(--panel);
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  transition: transform 0.15s;
+}
+.caseLine input:checked:before {
+  transform: translateX(13px);
+}
+.caseSection p,
+#caseWarnings {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 9px 0 0;
+}
+#caseWarnings {
+  background: #fff4df;
+  color: #87490e;
+  padding: 10px;
+  border-radius: 8px;
+  white-space: pre-line;
+}
+@media (max-height: 760px) {
+  .casePanel {
+    padding: 18px 20px;
+  }
+  .caseSection {
+    margin-top: 17px;
+    padding-top: 16px;
+  }
+  .caseInputs {
+    margin: 15px 0;
+    gap: 9px;
+  }
+}
+@media (max-width: 980px) {
+  .caseLayout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .casePanel {
+    padding: 19px 16px;
+  }
+  .caseBar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .caseCamera button {
+    width: 30px;
+  }
+  .editing #pcbName,
+  .top .slash,
+  .top .crumb {
+    display: none;
+  }
+}
+@media (max-width: 765px) {
+  .caseLayout {
+    display: flex;
+    flex-direction: column;
+  }
+  .caseViewport {
+    flex: none;
+    height: clamp(360px, 85vw, 510px);
+  }
+  .casePanel {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #caseSource {
+    display: none;
+  }
+  #mechanical .boardTitle {
+    gap: 6px;
+  }
+  .caseFooter {
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+  #caseModes button {
+    padding: 6px 8px;
+  }
+  .editing .brand {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .top {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    padding: 7px 0;
+  }
+  .views button {
+    padding: 6px 7px;
+  }
+  .editing .views,
+  .editing .pcbActions {
+    margin: auto;
+  }
+  #run {
+    font-size: 0;
+    gap: 0;
+  }
+  #reset {
+    padding: 6px 8px;
+  }
+  .caseHint {
+    font-size: 11px;
+  }
+  #mechanical h1 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 390px) {
+  #caseModes button {
+    padding: 6px;
+  }
+  .caseCamera button {
+    width: 25px;
+  }
+  .top .brand {
+    display: none;
+  }
+}
+
+.casePress {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+}
+.casePress:hover,
+.casePress:focus-visible {
+  outline: 2px solid #ffae53;
+  outline-offset: 3px;
+}
+.casePress:active {
+  outline-color: #ec6a2a;
+}
+#caseLoading {
+  background: var(--wash);
+  z-index: 2;
+  padding: 20px;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .designing .brand {
+    display: flex;
+    font-size: 0;
+  }
+  .designing .top {
+    justify-content: space-between;
+  }
+  .designing .views {
+    margin-right: 0;
+  }
+}
+#boardOnly[hidden] + #editCode {
+  margin-left: auto;
+}
+#caseModes[hidden] + .caseCamera {
+  margin-left: auto;
+  min-height: 34px;
+}
+#caseFiles {
+  max-height: 310px;
+  overflow: auto;
+  max-width: 80vw;
+}
+#caseFiles button {
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.casePanel,
+#barePanel {
+  min-width: 0;
+  max-height: clamp(540px, calc(100dvh - 148px), 850px);
+  overflow: auto;
+}
+#boardStats,
+#partList,
+#distances {
+  margin: 12px 0;
+}
+#partCount,
+#otherChecks summary {
+  color: var(--accent);
+  font-size: 12px;
+}
+.measureRow {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 5px 0;
+}
+.measureRow span:first-child,
+.caseInputs label,
+#cadHelp {
+  overflow-wrap: anywhere;
+}
+.measureRow span:last-child {
+  font: 12px var(--mono);
+  white-space: nowrap;
+  color: var(--ink);
+}
+#otherChecks summary {
+  cursor: pointer;
+}
+#otherChecks[open] > div {
+  max-height: 200px;
+  overflow: auto;
+}
+#caseParams label {
+  gap: 8px;
+  text-transform: capitalize;
+}
+#caseParams input {
+  width: 62px;
+}
+#caseParams {
+  max-height: 180px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  gap: 8px;
+}
+@media (max-width: 730px) {
+  .casePanel,
+  #barePanel {
+    max-height: none;
+  }
+}
